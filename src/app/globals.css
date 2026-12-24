@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --koshi-paper: #F4ECE0;
+  --koshi-card: #FAF5EC;
+  --koshi-stone: #E9DEC9;
+  --koshi-maroon: #6E1414;
+  --koshi-maroon-hover: #831A1A;
+  --koshi-ink: #1E1B18;
+  --koshi-muted: #5A5147;
+  --koshi-gold: #D8B45A;
+  --koshi-border: rgba(30, 27, 24, 0.14);
+}
+
+@theme inline {
+  --color-background: var(--koshi-paper);
+  --color-foreground: var(--koshi-ink);
+  --color-primary: var(--koshi-maroon);
+  --color-primary-foreground: var(--koshi-paper);
+  --color-popover: var(--koshi-card);
+  --color-popover-foreground: var(--koshi-ink);
+  --color-accent: var(--koshi-stone);
+  --color-accent-foreground: var(--koshi-ink);
+  --color-muted-foreground: var(--koshi-muted);
+  --color-border: var(--koshi-border);
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--koshi-paper);
+  color: var(--koshi-ink);
+}
+
+/* Warm handmade-paper texture with subtle parchment vignette */
+.paper-grain {
+  background-color: #F4ECE0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 80% 65% at 50% 25%, rgba(255, 251, 242, 0.85) 0%, rgba(235, 220, 196, 0.55) 100%);
+}
+
+/* Deeper warm stone-parchment band for alternating sections */
+.section-parchment-alt {
+  background-color: #EAE0CE;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(226, 212, 188, 0.45) 0%, rgba(244, 236, 224, 0.35) 100%);
+}
+
+/* Nav link underline animation */
+.nav-link-line {
+  position: relative;
+}
+.nav-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--koshi-maroon);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-line:hover::after,
+.nav-link-line[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Repeating Mithila geometric border */
+.mithila-border-strip {
+  background-image: url("/images/mithila2/border-strip.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+}
+
+.mithila-footer-border {
+  background-image: url("/images/mithila2/border-strip.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
