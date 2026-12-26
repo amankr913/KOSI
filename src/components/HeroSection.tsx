@@ -93,7 +93,8 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
 
   // Subtle interactive mouse-parallax on desktop stage
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReducedMotion() || !stageRef.current || window.innerWidth < 1024) return;
+    if (prefersReducedMotion() || !stageRef.current || window.innerWidth < 1024)
+      return;
     const { gsap } = ensureGsap();
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -235,24 +236,32 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
             aria-hidden="true"
             className="hidden lg:flex lg:col-span-2 relative flex-col items-end justify-end self-end -mb-12"
           >
+            <div className="relative w-14 mb-1 mr-10 opacity-90">
+              {/* <Image
             <div data-hero-bird className="relative w-14 mb-1 mr-10 opacity-90">
               <img
                 src="/images/mithila2/bird.png"
                 alt=""
                 className="w-full h-auto object-contain -scale-x-100"
-              />
+              /> */}
             </div>
-            <div className="relative w-full max-w-[215px]">
+            {/* <div className="relative w-full max-w-[215px]">
               <img
                 src="/images/mithila2/woman-namaste.png"
                 alt="Traditional Mithila greeting illustration"
                 className="w-full h-auto object-contain"
               />
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
-
+      <div className="absolute right-0 bottom-5 w-full max-w-[415px]">
+        <img
+          src="/images/homeImage.png"
+          alt="Traditional Mithila greeting illustration"
+          className="w-full h-auto object-contain"
+        />
+      </div>
       {/* Repeating Mithila Border Strip */}
       <MithilaDivider variant="triangle" />
     </section>
