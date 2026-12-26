@@ -1,7 +1,4 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { Flame, Leaf, Package, Sprout } from "lucide-react";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
 
@@ -76,38 +73,28 @@ export function ProcessSection() {
     <section
       id="process"
       ref={sectionRef}
-      className="relative overflow-hidden paper-grain py-16 sm:py-22"
+      className="relative overflow-hidden paper-grain py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10">
-        {/* Framed Parchment Panel Holding Elephants + Timeline Together */}
-        <div className="relative rounded-2xl border border-[#6E1414]/15 bg-[#FAF5EC] px-6 py-12 sm:px-10 sm:py-14 shadow-[0_14px_34px_-18px_rgba(30,27,24,0.16)]">
-          {/* Centered Header */}
+        <div className="relative rounded-2xl border border-[#6E1414]/15 bg-[#FAF5EC] px-6 py-10 sm:px-10 sm:py-14 shadow-[0_14px_34px_-18px_rgba(30,27,24,0.16)]">
           <div className="text-center">
             <div className="flex items-center justify-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[#1E1B18]/75 mb-2">
               <span className="h-px w-10 bg-[#6E1414]/40" />
               <span>Our Process</span>
               <span className="h-px w-10 bg-[#6E1414]/40" />
             </div>
-            <h2 className="font-serif text-[2.15rem] sm:text-[2.75rem] font-bold tracking-[-0.02em] text-[#6E1414]">
+            <h2 className="font-serif text-[2.1rem] sm:text-[2.75rem] font-bold tracking-[-0.02em] text-[#6E1414]">
               From Farm to Pack
             </h2>
           </div>
 
-          {/* 3-Column Frame: Elephant | 4-Step Timeline | Camel */}
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-            <div
-              aria-hidden="true"
-              className="hidden lg:flex lg:col-span-2 justify-center"
-            >
-              <div className="relative w-full max-w-[180px] aspect-[2304/1728]">
-                <Image
-                  src="/images/mithila2/elephant.png"
-                  alt=""
-                  fill
-                  sizes="180px"
-                  className="object-contain"
-                />
-              </div>
+            <div aria-hidden="true" className="hidden lg:flex lg:col-span-2 justify-center">
+              <img
+                src="/images/mithila2/elephant.png"
+                alt=""
+                className="w-full max-w-[180px] h-auto object-contain"
+              />
             </div>
 
             <div data-process-steps className="lg:col-span-8 relative">
@@ -127,10 +114,10 @@ export function ProcessSection() {
                     <span className="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#6E1414]/55 bg-[#F4ECE0] text-[#6E1414] shadow-sm">
                       {step.icon}
                     </span>
-                    <h3 className="mt-4 text-[0.92rem] font-semibold leading-[1.35] text-[#1E1B18]">
+                    <h3 className="mt-4 text-[0.9rem] sm:text-[0.92rem] font-semibold leading-[1.35] text-[#1E1B18]">
                       {step.title}
                     </h3>
-                    <p className="mt-1.5 text-[0.8rem] leading-[1.45] text-[#5A5147]">
+                    <p className="mt-1.5 text-[0.78rem] sm:text-[0.8rem] leading-[1.45] text-[#5A5147]">
                       {step.detail}
                     </p>
                   </div>
@@ -138,19 +125,12 @@ export function ProcessSection() {
               </div>
             </div>
 
-            <div
-              aria-hidden="true"
-              className="hidden lg:flex lg:col-span-2 justify-center"
-            >
-              <div className="relative w-full max-w-[180px] aspect-[2304/1728]">
-                <Image
-                  src="/images/mithila2/camel.png"
-                  alt=""
-                  fill
-                  sizes="180px"
-                  className="object-contain -scale-x-100"
-                />
-              </div>
+            <div aria-hidden="true" className="hidden lg:flex lg:col-span-2 justify-center">
+              <img
+                src="/images/mithila2/camel.png"
+                alt=""
+                className="w-full max-w-[180px] h-auto object-contain -scale-x-100"
+              />
             </div>
           </div>
         </div>
