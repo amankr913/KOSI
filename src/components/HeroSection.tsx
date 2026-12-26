@@ -127,7 +127,10 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
               Tradition, nutrition and crunch in every bite.
             </p>
 
-            <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-4">
+            <div
+              data-hero-fade
+              className="mt-6 flex flex-wrap items-center gap-4"
+            >
               <Link
                 href="/flavours"
                 className="group inline-flex items-center gap-3 rounded-full bg-[#6E1414] px-7 py-3.5 text-[0.9rem] font-semibold text-[#F4ECE0] transition-all duration-300 hover:bg-[#831A1A] hover:-translate-y-0.5"
@@ -193,17 +196,18 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
             className="hidden lg:flex lg:col-span-2 relative flex-col items-end justify-end self-end -mb-12"
           >
             <div className="relative w-14 mb-1 mr-10 opacity-90">
-              <Image
+              {/* <Image
                 src="/images/mithila2/bird.png"
                 alt=""
                 width={2048}
                 height={2048}
                 className="w-full h-auto object-contain -scale-x-100"
-              />
+              /> */}
             </div>
             <div className="relative w-full max-w-[215px]">
               <Image
-                src="/images/mithila2/woman-namaste.png"
+                // src="/images/mithila2/woman-namaste.png"
+                src="/images/homeImage.png"
                 alt="Traditional Mithila greeting illustration"
                 width={1728}
                 height={2304}
