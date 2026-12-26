@@ -1,8 +1,5 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
 
@@ -27,20 +24,17 @@ export function OurOriginSection() {
         },
       });
 
-      gsap.fromTo(
-        "[data-origin-arch]",
-        { y: 24 },
-        {
-          y: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "[data-origin-arch]",
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
+      gsap.from("[data-origin-arch]", {
+        y: 24,
+        duration: 0.9,
+        ease: "power3.out",
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: "[data-origin-arch]",
+          start: "top 85%",
+          once: true,
+        },
+      });
 
       ScrollTrigger.refresh();
     }, sectionRef);
@@ -59,7 +53,7 @@ export function OurOriginSection() {
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 pt-8 sm:pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           {/* Left Origin Copy */}
-          <div className="lg:col-span-5 pb-14 lg:pb-16">
+          <div className="lg:col-span-5 pb-12 lg:pb-16">
             <div
               data-origin-text
               className="flex items-center gap-3 text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#D8B45A] mb-4"
@@ -70,7 +64,7 @@ export function OurOriginSection() {
 
             <h2
               data-origin-text
-              className="font-serif text-[2.3rem] sm:text-[3rem] font-bold tracking-[-0.02em] leading-[1.08] text-[#F4ECE0]"
+              className="font-serif text-[2.25rem] sm:text-[3rem] font-bold tracking-[-0.02em] leading-[1.08] text-[#F4ECE0]"
             >
               The Goodness
               <br />
@@ -86,7 +80,6 @@ export function OurOriginSection() {
               traditional harvesting, and natural nutrition.
             </p>
 
-            {/* Concise Origin Highlights */}
             <div
               data-origin-text
               className="mt-7 pt-6 border-t border-[#F4ECE0]/16 grid grid-cols-2 gap-6 max-w-md"
@@ -111,7 +104,7 @@ export function OurOriginSection() {
 
             <div data-origin-text className="mt-8">
               <Link
-                href="/our-story"
+                to="/our-story"
                 className="group inline-flex items-center gap-2.5 rounded-full border border-[#F4ECE0]/55 px-6 py-2.5 text-[0.88rem] font-medium text-[#F4ECE0] transition-colors hover:bg-[#F4ECE0] hover:text-[#6E1414]"
               >
                 <span>Our Story</span>
@@ -123,71 +116,49 @@ export function OurOriginSection() {
             </div>
           </div>
 
-          {/* Right Semicircular Mithila Village & Heritage Arch (Balanced, No Dead Sky) */}
+          {/* Right Semicircular Mithila Village & Heritage Arch */}
           <div className="lg:col-span-7 flex justify-center lg:justify-end">
             <div
               data-origin-arch
-              className="relative w-full max-w-[650px] rounded-t-[999px] border-t-[6px] border-x-[6px] border-[#D8B45A]/85 bg-[radial-gradient(circle_at_50%_38%,#FFFDF8_0%,#F4ECE0_68%,#E8D8BF_100%)] px-6 pt-10 pb-0 sm:px-10 sm:pt-12 shadow-[0_-12px_40px_rgba(0,0,0,0.22)] overflow-hidden"
+              className="relative w-full max-w-[650px] rounded-t-[999px] border-t-[6px] border-x-[6px] border-[#D8B45A]/85 bg-[radial-gradient(circle_at_50%_38%,#FFFDF8_0%,#F4ECE0_68%,#E8D8BF_100%)] px-5 pt-10 pb-0 sm:px-10 sm:pt-12 shadow-[0_-12px_40px_rgba(0,0,0,0.22)] overflow-hidden"
             >
-              {/* Inner Decorative Arch Rule */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-3 top-3 bottom-0 rounded-t-[999px] border-t border-x border-[#6E1414]/45"
               />
 
-              {/* Upper Arch Crest: Lotus + Flying Bird */}
+              {/* Upper Arch Crest: Lotus + Flying Birds */}
               <div className="relative flex items-center justify-center gap-8 sm:gap-14 pt-2">
-                <div className="relative w-11 h-11 opacity-80">
-                  <Image
-                    src="/images/mithila2/bird.png"
-                    alt=""
-                    fill
-                    sizes="44px"
-                    className="object-contain"
-                  />
-                </div>
-                <div className="relative w-16 h-16 sm:w-20 sm:h-20">
-                  <Image
-                    src="/images/mithila2/lotus.png"
-                    alt=""
-                    fill
-                    sizes="80px"
-                    className="object-contain"
-                  />
-                </div>
-                <div className="relative w-11 h-11 opacity-80 -scale-x-100">
-                  <Image
-                    src="/images/mithila2/bird.png"
-                    alt=""
-                    fill
-                    sizes="44px"
-                    className="object-contain"
-                  />
-                </div>
+                <img
+                  src="/images/mithila2/bird.png"
+                  alt=""
+                  className="w-10 h-10 sm:w-11 sm:h-11 object-contain opacity-80"
+                />
+                <img
+                  src="/images/mithila2/lotus.png"
+                  alt=""
+                  className="w-14 h-14 sm:w-20 sm:h-20 object-contain"
+                />
+                <img
+                  src="/images/mithila2/bird.png"
+                  alt=""
+                  className="w-10 h-10 sm:w-11 sm:h-11 object-contain opacity-80 -scale-x-100"
+                />
               </div>
 
-              {/* Layered Village + Woman Composition Filling Arch Width */}
+              {/* Layered Village + Woman Composition */}
               <div className="relative w-full -mt-2">
-                <div className="relative w-full aspect-[16/8.2] scale-[1.06] origin-bottom">
-                  <Image
-                    src="/images/mithila2/bihar-village.png"
-                    alt="Traditional Mithila village landscape in Bihar"
-                    fill
-                    sizes="(max-width: 1024px) 92vw, 600px"
-                    className="object-contain object-bottom"
-                  />
-                </div>
+                <img
+                  src="/images/mithila2/bihar-village.png"
+                  alt="Traditional Mithila village landscape in Bihar"
+                  className="w-full h-auto object-contain object-bottom scale-[1.04] origin-bottom"
+                />
 
-                {/* Woman carrying earthen pot anchored foreground-left */}
-                <div className="pointer-events-none absolute bottom-1 left-2 sm:left-6 w-20 sm:w-28 aspect-[1728/2304]">
-                  <Image
-                    src="/images/mithila2/woman-pot.png"
-                    alt="Mithila woman carrying earthen pot and lotus"
-                    fill
-                    sizes="112px"
-                    className="object-contain object-bottom drop-shadow-[0_6px_10px_rgba(30,27,24,0.18)]"
-                  />
-                </div>
+                <img
+                  src="/images/mithila2/woman-pot.png"
+                  alt="Mithila woman carrying earthen pot and lotus"
+                  className="pointer-events-none absolute bottom-1 left-2 sm:left-6 w-16 sm:w-26 h-auto object-contain drop-shadow-[0_6px_10px_rgba(30,27,24,0.18)]"
+                />
               </div>
             </div>
           </div>

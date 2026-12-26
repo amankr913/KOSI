@@ -1,11 +1,9 @@
-"use client";
-
 import React, { useState } from "react";
 import { CheckCircle2, Mail, MapPin, Send } from "lucide-react";
-import { SiteShell, useSiteShell } from "@/components/SiteShell";
+import { useSiteShell } from "@/components/SiteShell";
 import { MithilaDivider } from "@/components/MithilaDivider";
 
-function ContactPageContent() {
+export function ContactPage() {
   const { openFindNearYou } = useSiteShell();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -20,11 +18,10 @@ function ContactPageContent() {
   };
 
   return (
-    <div className="pt-[72px]">
+    <div className="pt-[68px] sm:pt-[72px]">
       <section className="paper-grain py-14 sm:py-20">
         <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Left Info */}
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3 text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#6E1414] mb-3">
                 <span className="h-px w-8 bg-[#6E1414]/45" />
@@ -73,7 +70,6 @@ function ContactPageContent() {
               </div>
             </div>
 
-            {/* Right Interactive Form */}
             <div className="lg:col-span-7 rounded-2xl border border-[#6E1414]/15 bg-[#FAF5EC] p-6 sm:p-10 shadow-[0_14px_34px_-18px_rgba(30,27,24,0.16)]">
               {submitted ? (
                 <div className="py-10 text-center space-y-4">
@@ -101,7 +97,10 @@ function ContactPageContent() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5147] mb-2">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5147] mb-2"
+                      >
                         Your Name
                       </label>
                       <input
@@ -115,7 +114,10 @@ function ContactPageContent() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5147] mb-2">
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5147] mb-2"
+                      >
                         Email Address
                       </label>
                       <input
@@ -131,7 +133,10 @@ function ContactPageContent() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-topic" className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5147] mb-2">
+                    <label
+                      htmlFor="contact-topic"
+                      className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5147] mb-2"
+                    >
                       Topic
                     </label>
                     <select
@@ -148,7 +153,10 @@ function ContactPageContent() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5147] mb-2">
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5147] mb-2"
+                    >
                       Message
                     </label>
                     <textarea
@@ -178,13 +186,5 @@ function ContactPageContent() {
 
       <MithilaDivider variant="footer" />
     </div>
-  );
-}
-
-export default function ContactPage() {
-  return (
-    <SiteShell>
-      <ContactPageContent />
-    </SiteShell>
   );
 }

@@ -44,3 +44,9 @@ next-env.d.ts
 public/images/mithila2/Gemini_Generated_Image_*.png
 public/images/*Label*.png
 public/images/Untitled design.png
+!public/images/label-*.png
+public/images/POKHAR Classic Salted Makhana Jar.png
+public/images/Pokhar Peri Peri Makhana Jar Mockup.png
+public/images/Pokhar Tangy Cheese Makhana Jar.png
+public/images/Pokhar Roasted Makhana Pouch (1).png
+dist/

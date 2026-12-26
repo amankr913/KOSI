@@ -1,8 +1,5 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { BookOpenIcon, InfoIcon, LeafIcon, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { KOSHI_PRODUCTS, FlavourProduct } from "@/data/products";
@@ -37,7 +34,7 @@ export default function NavigationMenu4({
   onOpenFindNearYou,
   onSelectProduct,
 }: NavigationMenu4Props) {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -54,7 +51,7 @@ export default function NavigationMenu4({
         "fixed top-0 inset-x-0 z-40 transition-all duration-300 px-4 md:px-8",
         scrolled
           ? "bg-[#F4ECE0]/95 backdrop-blur-md border-b border-[#1E1B18]/12"
-          : "bg-[#F4ECE0]/80 backdrop-blur-sm md:bg-transparent md:backdrop-blur-none border-b border-transparent"
+          : "bg-[#F4ECE0]/85 backdrop-blur-sm md:bg-transparent md:backdrop-blur-none border-b border-transparent"
       )}
     >
       <div className="mx-auto max-w-[1320px] flex h-[68px] sm:h-[72px] items-center justify-between gap-3">
@@ -101,7 +98,7 @@ export default function NavigationMenu4({
             >
               <nav aria-label="Mobile" className="flex flex-col gap-1">
                 <Link
-                  href="/"
+                  to="/"
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "rounded-md px-3 py-2.5 text-sm font-medium hover:bg-[#E9DEC9]",
@@ -111,7 +108,7 @@ export default function NavigationMenu4({
                   Home
                 </Link>
                 <Link
-                  href="/flavours"
+                  to="/flavours"
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "rounded-md px-3 py-2.5 text-sm font-medium hover:bg-[#E9DEC9]",
@@ -121,7 +118,7 @@ export default function NavigationMenu4({
                   Our Range
                 </Link>
                 <Link
-                  href="/our-story"
+                  to="/our-story"
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "rounded-md px-3 py-2.5 text-sm font-medium hover:bg-[#E9DEC9]",
@@ -131,7 +128,7 @@ export default function NavigationMenu4({
                   Our Story
                 </Link>
                 <Link
-                  href="/process"
+                  to="/process"
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "rounded-md px-3 py-2.5 text-sm font-medium hover:bg-[#E9DEC9]",
@@ -141,7 +138,7 @@ export default function NavigationMenu4({
                   Process
                 </Link>
                 <Link
-                  href="/contact"
+                  to="/contact"
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     "rounded-md px-3 py-2.5 text-sm font-medium hover:bg-[#E9DEC9]",
@@ -191,7 +188,7 @@ export default function NavigationMenu4({
             </PopoverContent>
           </Popover>
 
-          <Link href="/" aria-label="POKHAR Home" className="rounded-sm">
+          <Link to="/" aria-label="POKHAR Home" className="rounded-sm">
             <KoshiLogo />
           </Link>
         </div>
@@ -203,7 +200,7 @@ export default function NavigationMenu4({
               <NavigationMenuItem>
                 <NavigationMenuLink asChild>
                   <Link
-                    href="/"
+                    to="/"
                     data-active={pathname === "/"}
                     className="nav-link-line inline-flex h-9 items-center px-3 py-1.5 text-[0.9rem] font-medium text-[#1E1B18] hover:text-[#6E1414] transition-colors"
                   >
@@ -248,7 +245,7 @@ export default function NavigationMenu4({
                     <li className="md:col-span-2 pt-2 border-t border-[#1E1B18]/10">
                       <NavigationMenuLink asChild>
                         <Link
-                          href="/flavours"
+                          to="/flavours"
                           className="block rounded-md px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#6E1414] hover:bg-[#E9DEC9]"
                         >
                           View All Flavours →
@@ -274,7 +271,7 @@ export default function NavigationMenu4({
                       <li key={item.href}>
                         <NavigationMenuLink asChild>
                           <Link
-                            href={item.href}
+                            to={item.href}
                             className="flex items-center gap-2.5 rounded-md p-2.5 text-sm font-medium text-[#1E1B18] no-underline outline-none transition-colors hover:bg-[#E9DEC9]"
                           >
                             {item.icon === "LeafIcon" && (
@@ -298,7 +295,7 @@ export default function NavigationMenu4({
               <NavigationMenuItem>
                 <NavigationMenuLink asChild>
                   <Link
-                    href="/process"
+                    to="/process"
                     data-active={pathname === "/process"}
                     className="nav-link-line inline-flex h-9 items-center px-3 py-1.5 text-[0.9rem] font-medium text-[#1E1B18] hover:text-[#6E1414] transition-colors"
                   >
@@ -310,7 +307,7 @@ export default function NavigationMenu4({
               <NavigationMenuItem>
                 <NavigationMenuLink asChild>
                   <Link
-                    href="/contact"
+                    to="/contact"
                     data-active={pathname === "/contact"}
                     className="nav-link-line inline-flex h-9 items-center px-3 py-1.5 text-[0.9rem] font-medium text-[#1E1B18] hover:text-[#6E1414] transition-colors"
                   >

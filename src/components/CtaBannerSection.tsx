@@ -1,7 +1,4 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { MithilaDivider } from "./MithilaDivider";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
@@ -40,31 +37,20 @@ export function CtaBannerSection({ onOpenFindNearYou }: CtaBannerSectionProps) {
           data-cta-banner
           className="relative overflow-hidden rounded-2xl border border-[#D8B45A]/35 bg-[#6E1414] text-[#F4ECE0] px-6 py-8 sm:px-12 sm:py-10 shadow-[0_18px_40px_-16px_rgba(110,20,20,0.45)]"
         >
-          {/* Subtle Right Lotus Emblem */}
-          <div
+          <img
+            src="/images/mithila2/lotus.png"
+            alt=""
             aria-hidden="true"
-            className="pointer-events-none hidden md:block absolute right-6 top-1/2 -translate-y-1/2 w-24 opacity-25"
-          >
-            <Image
-              src="/images/mithila2/lotus.png"
-              alt=""
-              width={2048}
-              height={2048}
-              className="w-full h-auto object-contain"
-            />
-          </div>
+            className="pointer-events-none hidden md:block absolute right-6 top-1/2 -translate-y-1/2 w-24 h-24 object-contain opacity-25"
+          />
 
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
             <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-              <div className="relative w-20 h-24 sm:w-24 sm:h-28 shrink-0">
-                <Image
-                  src="/images/mithila2/vase.png"
-                  alt="Hand-painted Mithila terracotta vase"
-                  fill
-                  sizes="96px"
-                  className="object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.3)]"
-                />
-              </div>
+              <img
+                src="/images/mithila2/vase.png"
+                alt="Hand-painted Mithila terracotta vase"
+                className="w-20 h-24 sm:w-24 sm:h-28 shrink-0 object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.3)]"
+              />
 
               <div>
                 <h2 className="font-serif text-[1.75rem] sm:text-[2.2rem] font-bold tracking-[-0.02em] text-[#F4ECE0]">
@@ -78,13 +64,11 @@ export function CtaBannerSection({ onOpenFindNearYou }: CtaBannerSectionProps) {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-              <div className="hidden lg:block relative w-28 h-20 overflow-hidden rounded-lg border border-[#D8B45A]/50 mr-2">
-                <Image
+              <div className="hidden lg:block w-28 h-20 overflow-hidden rounded-lg border border-[#D8B45A]/50 mr-2">
+                <img
                   src="/images/our-story.jpg"
                   alt="Roasted makhana and natural spices"
-                  fill
-                  sizes="112px"
-                  className="object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
 
@@ -104,7 +88,6 @@ export function CtaBannerSection({ onOpenFindNearYou }: CtaBannerSectionProps) {
         </div>
       </div>
 
-      {/* Bottom Mithila Border Strip */}
       <MithilaDivider variant="footer" />
     </section>
   );

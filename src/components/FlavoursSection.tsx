@@ -1,7 +1,4 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { KOSHI_PRODUCTS, FlavourProduct } from "@/data/products";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
@@ -19,9 +16,9 @@ export function FlavoursSection({ onSelectProduct }: FlavoursSectionProps) {
 
     const ctx = gsap.context(() => {
       gsap.from("[data-range-card]", {
-        y: 26,
+        y: 28,
         duration: 0.75,
-        stagger: 0.08,
+        stagger: 0.09,
         ease: "power3.out",
         immediateRender: false,
         clearProps: "transform",
@@ -31,7 +28,6 @@ export function FlavoursSection({ onSelectProduct }: FlavoursSectionProps) {
           once: true,
         },
       });
-
       ScrollTrigger.refresh();
     }, sectionRef);
 
@@ -49,11 +45,9 @@ export function FlavoursSection({ onSelectProduct }: FlavoursSectionProps) {
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute top-8 -left-2 w-24 xl:w-28 opacity-90"
       >
-        <Image
+        <img
           src="/images/mithila2/branch.png"
           alt=""
-          width={1728}
-          height={2304}
           className="w-full h-auto object-contain"
         />
       </div>
@@ -61,11 +55,9 @@ export function FlavoursSection({ onSelectProduct }: FlavoursSectionProps) {
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute top-8 -right-2 w-24 xl:w-28 opacity-90"
       >
-        <Image
+        <img
           src="/images/mithila2/branch.png"
           alt=""
-          width={1728}
-          height={2304}
           className="w-full h-auto object-contain -scale-x-100"
         />
       </div>
@@ -74,11 +66,11 @@ export function FlavoursSection({ onSelectProduct }: FlavoursSectionProps) {
         {/* Centered Header */}
         <div className="text-center max-w-xl mx-auto">
           <div className="flex items-center justify-center gap-4">
-            <span className="h-px w-12 sm:w-16 bg-[#6E1414]/40" />
-            <h2 className="font-serif text-[2.25rem] sm:text-[2.8rem] font-bold tracking-[-0.02em] text-[#6E1414]">
+            <span className="h-px w-10 sm:w-16 bg-[#6E1414]/40" />
+            <h2 className="font-serif text-[2.15rem] sm:text-[2.8rem] font-bold tracking-[-0.02em] text-[#6E1414]">
               Our Range
             </h2>
-            <span className="h-px w-12 sm:w-16 bg-[#6E1414]/40" />
+            <span className="h-px w-10 sm:w-16 bg-[#6E1414]/40" />
           </div>
           <p className="mt-2 text-[0.98rem] text-[#1E1B18]/80">
             Four delicious ways to enjoy slow-roasted makhana.
@@ -103,27 +95,20 @@ export function FlavoursSection({ onSelectProduct }: FlavoursSectionProps) {
                   style={{ backgroundColor: product.archColor }}
                   className="relative mx-auto aspect-[4/4.3] w-full rounded-t-[999px] border-t-2 border-x-2 border-[#D8B45A]/55 overflow-hidden flex items-end justify-center pt-10 pb-2"
                 >
-                  {/* Subtle Lotus Emblem at Arch Apex */}
-                  <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 w-10 h-10 opacity-35">
-                    <Image
-                      src="/images/mithila2/lotus.png"
-                      alt=""
-                      fill
-                      sizes="40px"
-                      className="object-contain brightness-150"
-                    />
-                  </div>
+                  {/* Subtle Lotus Crest at Arch Apex */}
+                  <img
+                    src="/images/mithila2/lotus.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 w-10 h-10 object-contain opacity-35 brightness-150 transition-transform duration-500 group-hover:scale-110"
+                  />
 
-                  {/* Real KOSHI Jar */}
-                  <div className="relative w-[62%] h-[88%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:scale-[1.04]">
-                    <Image
-                      src={product.image}
-                      alt={`POKHAR Roasted Makhana — ${product.name}`}
-                      fill
-                      sizes="(max-width: 640px) 60vw, (max-width: 1024px) 32vw, 18vw"
-                      className="object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.28)]"
-                    />
-                  </div>
+                  {/* Real POKHAR Jar */}
+                  <img
+                    src={product.image}
+                    alt={`POKHAR Roasted Makhana — ${product.name}`}
+                    className="relative w-[62%] h-[88%] object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 group-hover:scale-[1.05]"
+                  />
                 </div>
               </div>
 
@@ -149,7 +134,7 @@ export function FlavoursSection({ onSelectProduct }: FlavoursSectionProps) {
                     onSelectProduct(product);
                   }}
                   aria-label={`View ${product.name} details`}
-                  className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#6E1414] text-[#F4ECE0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:bg-[#831A1A] cursor-pointer"
+                  className="shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#6E1414] text-[#F4ECE0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:bg-[#831A1A] cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" strokeWidth={2} />
                 </button>

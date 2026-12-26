@@ -1,7 +1,4 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import { MapPin, X } from "lucide-react";
 import { FlavourProduct } from "@/data/products";
 
@@ -55,7 +52,7 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="absolute top-5 right-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1E1B18]/15 bg-[#FAF5EC] text-[#1E1B18] hover:bg-[#E9DEC9] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1E1B18]/15 bg-[#FAF5EC] text-[#1E1B18] hover:bg-[#E9DEC9] transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -64,24 +61,20 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
           {/* Left Visual Stage */}
           <div
             style={{ backgroundColor: product.accentBg }}
-            className="md:col-span-5 flex flex-col items-center justify-center p-8 sm:p-10 border-b md:border-b-0 md:border-r border-[#1E1B18]/10"
+            className="md:col-span-5 flex flex-col items-center justify-center p-7 sm:p-10 border-b md:border-b-0 md:border-r border-[#1E1B18]/10"
           >
-            <div className="relative w-full max-w-[190px] aspect-[640/1480]">
-              <Image
-                src={product.image}
-                alt={`POKHAR Roasted Makhana — ${product.name}`}
-                fill
-                sizes="220px"
-                className="object-contain drop-shadow-[0_18px_22px_rgba(30,27,24,0.18)]"
-              />
-            </div>
+            <img
+              src={product.image}
+              alt={`POKHAR Roasted Makhana — ${product.name}`}
+              className="w-40 sm:w-48 h-auto object-contain drop-shadow-[0_18px_22px_rgba(30,27,24,0.18)]"
+            />
             <p className="mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#1E1B18]/65">
               Net Wt. {product.netWeight}
             </p>
           </div>
 
           {/* Right Content & Tabs */}
-          <div className="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+          <div className="md:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-3 pr-10">
                 <span
@@ -98,7 +91,7 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
 
               <h2
                 id="product-modal-title"
-                className="mt-4 font-serif text-[2rem] sm:text-[2.25rem] font-bold tracking-[-0.02em] text-[#6E1414]"
+                className="mt-4 font-serif text-[1.9rem] sm:text-[2.25rem] font-bold tracking-[-0.02em] text-[#6E1414]"
               >
                 {product.name}
               </h2>
@@ -111,14 +104,14 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
               <div
                 role="tablist"
                 aria-label="Product information tabs"
-                className="mt-6 flex items-center gap-6 border-b border-[#1E1B18]/12 text-[0.84rem] font-semibold"
+                className="mt-6 flex items-center gap-5 sm:gap-6 border-b border-[#1E1B18]/12 text-[0.82rem] sm:text-[0.84rem] font-semibold overflow-x-auto"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={view === "overview"}
                   onClick={() => setView("overview")}
-                  className={`pb-2.5 border-b-2 transition-colors cursor-pointer ${
+                  className={`pb-2.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                     view === "overview"
                       ? "border-[#6E1414] text-[#6E1414]"
                       : "border-transparent text-[#5A5147] hover:text-[#1E1B18]"
@@ -133,7 +126,7 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
                     role="tab"
                     aria-selected={view === "nutrition"}
                     onClick={() => setView("nutrition")}
-                    className={`pb-2.5 border-b-2 transition-colors cursor-pointer ${
+                    className={`pb-2.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                       view === "nutrition"
                         ? "border-[#6E1414] text-[#6E1414]"
                         : "border-transparent text-[#5A5147] hover:text-[#1E1B18]"
@@ -149,7 +142,7 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
                     role="tab"
                     aria-selected={view === "label"}
                     onClick={() => setView("label")}
-                    className={`pb-2.5 border-b-2 transition-colors cursor-pointer ${
+                    className={`pb-2.5 border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                       view === "label"
                         ? "border-[#6E1414] text-[#6E1414]"
                         : "border-transparent text-[#5A5147] hover:text-[#1E1B18]"
@@ -162,7 +155,7 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
 
               {view === "overview" && (
                 <div className="mt-5">
-                  <p className="text-[0.96rem] leading-[1.7] text-[#1E1B18]/80">
+                  <p className="text-[0.95rem] leading-[1.7] text-[#1E1B18]/80">
                     {product.description}
                   </p>
 
@@ -231,13 +224,11 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
                   <p className="text-[0.78rem] text-[#5A5147] mb-3">
                     Official POKHAR die-cut jar label for {product.name}.
                   </p>
-                  <div className="relative w-full aspect-[1400/520] bg-[#F4ECE0] border border-[#1E1B18]/12 p-3">
-                    <Image
+                  <div className="w-full bg-[#F4ECE0] border border-[#1E1B18]/12 p-3">
+                    <img
                       src={product.labelImage}
                       alt={`POKHAR ${product.name} official jar label`}
-                      fill
-                      sizes="(max-width: 768px) 90vw, 520px"
-                      className="object-contain p-2"
+                      className="w-full h-auto object-contain"
                     />
                   </div>
                 </div>

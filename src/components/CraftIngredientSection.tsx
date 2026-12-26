@@ -1,7 +1,4 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
 
 export function CraftIngredientSection() {
@@ -34,7 +31,7 @@ export function CraftIngredientSection() {
     <section
       id="craft"
       ref={sectionRef}
-      className="relative overflow-hidden section-parchment-alt border-b border-[#6E1414]/15 py-16 sm:py-24"
+      className="relative overflow-hidden section-parchment-alt border-b border-[#6E1414]/15 py-14 sm:py-22"
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
@@ -44,29 +41,23 @@ export function CraftIngredientSection() {
             aria-hidden="true"
             className="hidden lg:flex lg:col-span-2 justify-start self-end"
           >
-            <div className="relative w-full max-w-[190px] aspect-[1728/2304]">
-              <Image
-                src="/images/mithila2/deer.png"
-                alt=""
-                fill
-                sizes="190px"
-                className="object-contain object-bottom"
-              />
-            </div>
+            <img
+              src="/images/mithila2/deer.png"
+              alt=""
+              className="w-full max-w-[190px] h-auto object-contain"
+            />
           </div>
 
           {/* Center Editorial Photograph + Copy */}
-          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center rounded-2xl border border-[#6E1414]/15 bg-[#FAF5EC] p-6 sm:p-8 shadow-[0_14px_34px_-18px_rgba(30,27,24,0.18)]">
+          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-8 items-center rounded-2xl border border-[#6E1414]/15 bg-[#FAF5EC] p-5 sm:p-8 shadow-[0_14px_34px_-18px_rgba(30,27,24,0.18)]">
             <div
               data-craft-reveal
-              className="md:col-span-6 relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#D8B45A]/50 bg-[#EDE5D6]"
+              className="md:col-span-6 aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#D8B45A]/50 bg-[#EDE5D6]"
             >
-              <Image
+              <img
                 src="/images/about-makhana.jpg"
                 alt="Slow-roasted makhana served in a carved wooden bowl"
-                fill
-                sizes="(max-width: 768px) 90vw, 380px"
-                className="object-cover"
+                className="w-full h-full object-cover"
               />
             </div>
 
@@ -74,7 +65,7 @@ export function CraftIngredientSection() {
               <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#6E1414] mb-2">
                 The Ingredient
               </p>
-              <h2 className="font-serif text-[1.9rem] sm:text-[2.25rem] font-bold tracking-[-0.02em] leading-[1.12] text-[#1E1B18]">
+              <h2 className="font-serif text-[1.85rem] sm:text-[2.25rem] font-bold tracking-[-0.02em] leading-[1.12] text-[#1E1B18]">
                 What is Makhana?
               </h2>
               <p className="mt-4 text-[0.94rem] leading-[1.7] text-[#5A5147]">
@@ -97,15 +88,11 @@ export function CraftIngredientSection() {
             aria-hidden="true"
             className="hidden lg:flex lg:col-span-2 justify-end self-end"
           >
-            <div className="relative w-full max-w-[190px] aspect-[1728/2304]">
-              <Image
-                src="/images/mithila2/peacock.png"
-                alt=""
-                fill
-                sizes="190px"
-                className="object-contain object-bottom -scale-x-100"
-              />
-            </div>
+            <img
+              src="/images/mithila2/peacock.png"
+              alt=""
+              className="w-full max-w-[190px] h-auto object-contain -scale-x-100"
+            />
           </div>
         </div>
       </div>

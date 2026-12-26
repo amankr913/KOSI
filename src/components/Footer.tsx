@@ -1,5 +1,4 @@
-import React from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Mail, MapPin } from "lucide-react";
 import { KoshiLogo } from "./KoshiLogo";
 import { KOSHI_PRODUCTS } from "@/data/products";
@@ -38,7 +37,7 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
             <ul className="space-y-2.5 text-[0.92rem] text-[#F4ECE0]/82">
               {KOSHI_PRODUCTS.map((product) => (
                 <li key={product.id}>
-                  <Link href="/flavours" className="hover:text-[#F4ECE0] transition-colors">
+                  <Link to="/flavours" className="hover:text-[#F4ECE0] transition-colors">
                     {product.shortName}
                   </Link>
                 </li>
@@ -46,29 +45,29 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
             </ul>
           </div>
 
-          {/* Heritage Links */}
+          {/* Pages */}
           <div className="md:col-span-2">
             <h3 className="text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-[#D8B45A] mb-4">
               Pages
             </h3>
             <ul className="space-y-2.5 text-[0.92rem] text-[#F4ECE0]/82">
               <li>
-                <Link href="/" className="hover:text-[#F4ECE0] transition-colors">
+                <Link to="/" className="hover:text-[#F4ECE0] transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/our-story" className="hover:text-[#F4ECE0] transition-colors">
+                <Link to="/our-story" className="hover:text-[#F4ECE0] transition-colors">
                   Our Story
                 </Link>
               </li>
               <li>
-                <Link href="/process" className="hover:text-[#F4ECE0] transition-colors">
+                <Link to="/process" className="hover:text-[#F4ECE0] transition-colors">
                   From Farm to Pack
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#F4ECE0] transition-colors">
+                <Link to="/contact" className="hover:text-[#F4ECE0] transition-colors">
                   Contact
                 </Link>
               </li>
@@ -118,7 +117,6 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[0.82rem] text-[#F4ECE0]/60">
           <p>© 2026 POKHAR Roasted Makhana. All rights reserved.</p>
           <p>Sourced from Bihar, India.</p>
