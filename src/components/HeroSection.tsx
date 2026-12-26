@@ -245,17 +245,23 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
                 className="w-full h-auto object-contain -scale-x-100"
               /> */}
             </div>
-            <div className="relative w-full max-w-[215px]">
+            {/* <div className="relative w-full max-w-[215px]">
               <img
                 src="/images/mithila2/woman-namaste.png"
                 alt="Traditional Mithila greeting illustration"
                 className="w-full h-auto object-contain"
               />
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
-
+      <div className="absolute right-0 bottom-5 w-full max-w-[415px]">
+        <img
+          src="/images/homeImage.png"
+          alt="Traditional Mithila greeting illustration"
+          className="w-full h-auto object-contain"
+        />
+      </div>
       {/* Repeating Mithila Border Strip */}
       <MithilaDivider variant="triangle" />
     </section>
