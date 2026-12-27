@@ -125,19 +125,16 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden paper-grain pt-24 sm:pt-28 lg:pt-32"
+      className="relative overflow-hidden paper-grain pt-24 sm:pt-28 lg:pt-32 h-screen"
     >
       {/* Decorative Botanical Branch (Bottom-Left) */}
       <div
         data-hero-branch
         aria-hidden="true"
-        className="pointer-events-none hidden sm:block absolute bottom-8 -left-2 w-20 lg:w-24 opacity-90"
+        className="pointer-events-none hidden sm:block absolute bottom-8
+         -left-2 w-20 lg:w-80 opacity-90"
       >
-        <img
-          src="/images/mithila2/branch.png"
-          alt=""
-          className="w-full h-auto object-contain"
-        />
+        <img src="/images/1.svg" alt="" className="w-full object-contain" />
       </div>
 
       <div className="relative mx-auto max-w-[1320px] px-6 sm:px-10 pb-8 sm:pb-12">
@@ -235,24 +232,7 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
             data-hero-woman
             aria-hidden="true"
             className="hidden lg:flex lg:col-span-2 relative flex-col items-end justify-end self-end -mb-12"
-          >
-            <div className="relative w-14 mb-1 mr-10 opacity-90">
-              {/* <Image
-            <div data-hero-bird className="relative w-14 mb-1 mr-10 opacity-90">
-              <img
-                src="/images/mithila2/bird.png"
-                alt=""
-                className="w-full h-auto object-contain -scale-x-100"
-              /> */}
-            </div>
-            {/* <div className="relative w-full max-w-[215px]">
-              <img
-                src="/images/mithila2/woman-namaste.png"
-                alt="Traditional Mithila greeting illustration"
-                className="w-full h-auto object-contain"
-              />
-            </div> */}
-          </div>
+          ></div>
         </div>
       </div>
       <div className="absolute right-0 bottom-5 w-full max-w-[415px]">
