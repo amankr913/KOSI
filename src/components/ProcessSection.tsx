@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Flame, Leaf, Package, Play, Sprout, X } from "lucide-react";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
 import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
+import { SmartVideo } from "./SmartVideo";
 
 const PROCESS_STEPS = [
   {
@@ -171,13 +172,10 @@ export function ProcessSection({ headingLevel = "h2" }: ProcessSectionProps = {}
                 aria-label="Watch how makhana is made with sound"
                 className="group relative w-full max-w-[290px] aspect-[9/15] overflow-hidden rounded-2xl border-2 border-[#D8B45A]/70 bg-[#1E1B18] shadow-[0_18px_36px_-16px_rgba(30,27,24,0.32)] cursor-pointer"
               >
-                <video
+                <SmartVideo
                   src="/videos/how-makhana-is-made.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
+                  poster="/images/posters/process-video-poster.webp"
+                  priority="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div

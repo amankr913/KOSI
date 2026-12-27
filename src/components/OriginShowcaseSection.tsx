@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Play, Volume2, X } from "lucide-react";
 import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
+import { SmartVideo } from "./SmartVideo";
 
 interface VideoItem {
   id: string;
   src: string;
+  poster: string;
   index: string;
   title: string;
   caption: string;
@@ -14,6 +16,7 @@ const ORIGIN_VIDEOS: [VideoItem, VideoItem] = [
   {
     id: "bihar-origin",
     src: "/videos/bihar-makhana-origin.mp4",
+    poster: "/images/posters/origin-video-poster.webp",
     index: "01",
     title: "Heartland of Bihar",
     caption: "Where India's finest Euryale ferox makhana grows.",
@@ -21,6 +24,7 @@ const ORIGIN_VIDEOS: [VideoItem, VideoItem] = [
   {
     id: "seed-to-makhana",
     src: "/videos/how-makhana-is-made.mp4",
+    poster: "/images/posters/process-video-poster.webp",
     index: "04",
     title: "From Seed to Makhana",
     caption: "From lotus seed underwater to a crisp, roasted puff.",
@@ -77,13 +81,10 @@ export function OriginShowcaseSection() {
               className="group relative flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#1E1B18] p-1.5 cursor-pointer"
             >
               <div className="relative w-full h-full overflow-hidden">
-                <video
+                <SmartVideo
                   src={ORIGIN_VIDEOS[0].src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
+                  poster={ORIGIN_VIDEOS[0].poster}
+                  priority="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-[#FAF5EC]/92 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[#6E1414] border border-[#6E1414]/25 transition-colors group-hover:bg-[#6E1414] group-hover:text-[#F4ECE0]">
@@ -173,13 +174,10 @@ export function OriginShowcaseSection() {
               className="group relative flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#1E1B18] p-1.5 cursor-pointer"
             >
               <div className="relative w-full h-full overflow-hidden">
-                <video
+                <SmartVideo
                   src={ORIGIN_VIDEOS[1].src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
+                  poster={ORIGIN_VIDEOS[1].poster}
+                  priority="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-[#FAF5EC]/92 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[#6E1414] border border-[#6E1414]/25 transition-colors group-hover:bg-[#6E1414] group-hover:text-[#F4ECE0]">

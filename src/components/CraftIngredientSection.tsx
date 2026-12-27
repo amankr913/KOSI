@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Play, X } from "lucide-react";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
 import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
+import { SmartVideo } from "./SmartVideo";
 
 const INGREDIENT_FACTS = [
   { label: "Trans Fat", value: "0g" },
@@ -82,14 +83,10 @@ export function CraftIngredientSection() {
                 aria-label="Watch makhana harvesting and making video with sound"
                 className="group relative w-full max-w-[270px] aspect-[9/16] overflow-hidden rounded-2xl border-2 border-[#D8B45A]/75 bg-[#1E1B18] shadow-[0_18px_36px_-16px_rgba(30,27,24,0.34)] text-left cursor-pointer touch-manipulation"
               >
-                <video
+                <SmartVideo
                   src="/videos/videoplayback.mp4"
                   poster="/images/NEW22.jpg"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
+                  priority="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div

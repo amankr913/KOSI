@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { FlavourProduct, KOSHI_PRODUCTS } from "@/data/products";
 import { MithilaDivider } from "./MithilaDivider";
+import { SmartVideo } from "./SmartVideo";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
 import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
 
@@ -57,28 +58,27 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       tl.from("[data-hero-line]", {
-        yPercent: 100,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
+        yPercent: 18,
+        duration: 0.65,
+        stagger: 0.06,
+        clearProps: "transform",
       })
         .from(
           "[data-hero-fade]",
           {
-            y: 14,
-            opacity: 0,
-            duration: 0.55,
-            stagger: 0.06,
+            y: 10,
+            duration: 0.5,
+            stagger: 0.05,
+            clearProps: "transform",
           },
           "-=0.35"
         )
         .from(
           "[data-hero-jar]",
           {
-            y: 26,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.07,
+            y: 16,
+            duration: 0.6,
+            stagger: 0.06,
             ease: "power3.out",
             clearProps: "all",
           },
@@ -140,14 +140,10 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        <video
+        <SmartVideo
           src="/videos/videoplayback.mp4"
           poster="/images/NEW22.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+          priority="hero"
           className="h-full w-full object-cover object-center opacity-85"
         />
         <div
