@@ -1,5 +1,3 @@
-"use client";
-
 import React, { createContext, useContext, useState } from "react";
 import { FlavourProduct } from "@/data/products";
 import { Navbar } from "./Navbar";
@@ -32,13 +30,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         openFindNearYou: () => setFindNearYouOpen(true),
       }}
     >
-      <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F4ECE0] text-[#1E1B18]">
+      <div className="min-h-screen w-full flex flex-col overflow-x-clip bg-[#F4ECE0] text-[#1E1B18]">
         <Navbar
           onOpenFindNearYou={() => setFindNearYouOpen(true)}
           onSelectProduct={setSelectedProduct}
         />
 
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 flex flex-col">{children}</main>
 
         <Footer onOpenFindNearYou={() => setFindNearYouOpen(true)} />
 

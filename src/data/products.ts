@@ -20,6 +20,8 @@ export interface FlavourProduct {
   tastingNotes: string;
   pairing: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   labelImage?: string;
   ingredients?: string;
   allergenAdvice?: string;
@@ -43,7 +45,9 @@ export const KOSHI_PRODUCTS: FlavourProduct[] = [
       "Slow-roasted in olive oil with Himalayan pink salt and a touch of black pepper for an effortless, clean crunch.",
     tastingNotes: "Balanced savoury warmth, crisp bite, clean finish.",
     pairing: "Afternoon chai, travel, and effortless entertaining.",
-    image: "/images/pokhar-salted.png",
+    image: "/images/new4.webp",
+    imageWidth: 1664,
+    imageHeight: 2496,
     labelImage: "/images/label-salted.png",
     ingredients:
       "Makhana, olive oil, edible oil, Black pepper, Pink Salt, Milk solid, Maltodextrin, Hydrolysed vegetable protein (Peanuts), Flavour Enhancer (INS 635).",
@@ -77,6 +81,8 @@ export const KOSHI_PRODUCTS: FlavourProduct[] = [
     tastingNotes: "Smoky heat, bright tangy spice, lingering chilli warmth.",
     pairing: "Evening cravings, movie nights, and bold-flavour lovers.",
     image: "/images/pokhar-peri-peri.png",
+    imageWidth: 460,
+    imageHeight: 1380,
     labelImage: "/images/label-peri-peri.png",
     ingredients:
       "Makhana, olive oil, edible oil, Sugar, Spices & Condiments (Red Chilli, Dried Mango, Dried Onion, Coriander seeds, Cumin, Dried Garlic flakes, Nutmeg, Mace), Salt, Maltodextrin, Tomato powder, Acidity Regulator (INS 330 & INS 296), Hydrolysed Peanut protein, Colour (INS 160c), Nausadar (INS 510), Natural & Nature-Identical Flavouring Substances (Peri Peri), Flavour Enhancer (INS 627 & INS 631).",
@@ -110,6 +116,8 @@ export const KOSHI_PRODUCTS: FlavourProduct[] = [
     tastingNotes: "Creamy savoury richness, mild tang, crisp roasted texture.",
     pairing: "Desk snacking, family bowls, and guilt-free savoury cravings.",
     image: "/images/pokhar-cheese.png",
+    imageWidth: 929,
+    imageHeight: 1885,
     labelImage: "/images/label-cheese.png",
     ingredients:
       "Makhana, olive oil, edible oil, Sugar, Salt, Maltodextrin, Hydrolysed Peanut Protein, Dehydrated Blend of Whey (From Milk), Stabilizer Emulsifier (INS 339), Acidity Regulator (INS 330), Cheese Concentrate, Colour (INS 160c).",
@@ -143,6 +151,8 @@ export const KOSHI_PRODUCTS: FlavourProduct[] = [
     tastingNotes: "Clean, delicately toasted, naturally crisp with a light finish.",
     pairing: "Morning tea, post-workout snacking, or your own kitchen seasoning.",
     image: "/images/pokhar-plain.png",
+    imageWidth: 916,
+    imageHeight: 1429,
     ingredients: "Whole Popped Lotus Seeds (Makhana).",
     archColor: "#C9B393",
     accentBg: "#EFE6D5",

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MapPin, X } from "lucide-react";
 import { FlavourProduct } from "@/data/products";
+import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
 
 interface ProductModalProps {
   product: FlavourProduct | null;
@@ -10,6 +11,8 @@ interface ProductModalProps {
 
 export function ProductModal({ product, onClose, onFindNearYou }: ProductModalProps) {
   const [view, setView] = useState<"overview" | "nutrition" | "label">("overview");
+  const [imgFailed, setImgFailed] = useState(false);
+  const [labelFailed, setLabelFailed] = useState(false);
 
   useEffect(() => {
     if (!product) return;
@@ -41,18 +44,18 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/50 p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/50 p-3 sm:p-6"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl bg-[#FAF5EC] border border-[#1E1B18]/15 shadow-2xl"
+        className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#FAF5EC] border border-[#1E1B18]/15 shadow-2xl"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1E1B18]/15 bg-[#FAF5EC] text-[#1E1B18] hover:bg-[#E9DEC9] transition-colors cursor-pointer"
+          className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1E1B18]/15 bg-[#FAF5EC] text-[#1E1B18] hover:bg-[#E9DEC9] transition-colors cursor-pointer touch-manipulation"
         >
           <X className="w-4 h-4" />
         </button>
@@ -61,20 +64,31 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
           {/* Left Visual Stage */}
           <div
             style={{ backgroundColor: product.accentBg }}
-            className="md:col-span-5 flex flex-col items-center justify-center p-7 sm:p-10 border-b md:border-b-0 md:border-r border-[#1E1B18]/10"
+            className="md:col-span-5 flex flex-col items-center justify-center p-6 sm:p-10 border-b md:border-b-0 md:border-r border-[#1E1B18]/10"
           >
-            <img
-              src={product.image}
-              alt={`POKHAR Roasted Makhana — ${product.name}`}
-              className="w-40 sm:w-48 h-auto object-contain drop-shadow-[0_18px_22px_rgba(30,27,24,0.18)]"
-            />
-            <p className="mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#1E1B18]/65">
+            {imgFailed ? (
+              <div className="flex h-[210px] w-full max-w-[192px] items-center justify-center rounded-lg border border-[#1E1B18]/12 bg-[#F4ECE0]/70 px-4 text-center text-xs font-medium text-[#5A5147]">
+                Product photo unavailable
+              </div>
+            ) : (
+              <img
+                src={getWebpSrc(product.image)}
+                srcSet={getWebpSrcSet(product.image)}
+                sizes="(max-width: 767px) 150px, 192px"
+                width={product.imageWidth}
+                height={product.imageHeight}
+                alt={`POKHAR Roasted Makhana — ${product.name}`}
+                onError={() => setImgFailed(true)}
+                className="w-auto max-w-[150px] sm:max-w-[192px] max-h-[210px] sm:max-h-[270px] object-contain drop-shadow-[0_18px_22px_rgba(30,27,24,0.18)]"
+              />
+            )}
+            <p className="mt-3 sm:mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#1E1B18]/65">
               Net Wt. {product.netWeight}
             </p>
           </div>
 
           {/* Right Content & Tabs */}
-          <div className="md:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+          <div className="md:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-3 pr-10">
                 <span
@@ -91,7 +105,7 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
 
               <h2
                 id="product-modal-title"
-                className="mt-4 font-serif text-[1.9rem] sm:text-[2.25rem] font-bold tracking-[-0.02em] text-[#6E1414]"
+                className="mt-3 sm:mt-4 font-serif text-[1.75rem] sm:text-[2.25rem] font-bold tracking-[-0.02em] text-[#6E1414]"
               >
                 {product.name}
               </h2>
@@ -104,7 +118,7 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
               <div
                 role="tablist"
                 aria-label="Product information tabs"
-                className="mt-6 flex items-center gap-5 sm:gap-6 border-b border-[#1E1B18]/12 text-[0.82rem] sm:text-[0.84rem] font-semibold overflow-x-auto"
+                className="mt-6 flex items-center gap-6 border-b border-[#1E1B18]/12 text-[0.84rem] font-semibold overflow-x-auto"
               >
                 <button
                   type="button"
@@ -225,11 +239,22 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
                     Official POKHAR die-cut jar label for {product.name}.
                   </p>
                   <div className="w-full bg-[#F4ECE0] border border-[#1E1B18]/12 p-3">
-                    <img
-                      src={product.labelImage}
-                      alt={`POKHAR ${product.name} official jar label`}
-                      className="w-full h-auto object-contain"
-                    />
+                    {labelFailed ? (
+                      <div
+                        role="alert"
+                        className="py-8 text-center text-sm text-[#5A5147]"
+                      >
+                        Label image could not be loaded. Switch to the Nutrition &amp; Ingredients
+                        tab for full details.
+                      </div>
+                    ) : (
+                      <img
+                        src={product.labelImage}
+                        alt={`POKHAR ${product.name} official jar label`}
+                        onError={() => setLabelFailed(true)}
+                        className="w-full h-auto object-contain"
+                      />
+                    )}
                   </div>
                 </div>
               )}

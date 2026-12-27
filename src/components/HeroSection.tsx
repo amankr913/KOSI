@@ -1,87 +1,60 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { FlavourProduct, KOSHI_PRODUCTS } from "@/data/products";
+import { FlavourProduct } from "@/data/products";
 import { MithilaDivider } from "./MithilaDivider";
+import { SmartVideo } from "./SmartVideo";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
+import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
 
 interface HeroSectionProps {
-  onSelectProduct: (product: FlavourProduct) => void;
+  onSelectProduct?: (product: FlavourProduct) => void;
 }
 
-export function HeroSection({ onSelectProduct }: HeroSectionProps) {
+export function HeroSection({ onSelectProduct: _onSelectProduct }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion() || !sectionRef.current) return;
+    if (prefersReducedMotion() || !sectionRef.current || window.innerWidth < 1024) {
+      return;
+    }
     const { gsap } = ensureGsap();
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      tl.from("[data-hero-eyebrow]", {
-        y: 14,
-        opacity: 0,
-        duration: 0.55,
+      tl.from("[data-hero-line]", {
+        yPercent: 18,
+        duration: 0.65,
+        stagger: 0.06,
+        clearProps: "transform",
       })
-        .from(
-          "[data-hero-line]",
-          {
-            yPercent: 105,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.1,
-          },
-          "-=0.3"
-        )
         .from(
           "[data-hero-fade]",
           {
-            y: 16,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.08,
-          },
-          "-=0.45"
-        )
-        .from(
-          "[data-hero-jar]",
-          {
-            y: 38,
-            scale: 0.94,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.09,
-            ease: "back.out(1.2)",
+            y: 10,
+            duration: 0.5,
+            stagger: 0.05,
             clearProps: "transform",
           },
-          "-=0.55"
+          "-=0.35"
         )
         .from(
-          "[data-hero-woman]",
+          "[data-hero-stage]",
           {
-            x: 32,
-            opacity: 0,
-            duration: 0.9,
+            y: 16,
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "all",
           },
-          "-=0.65"
+          "-=0.4"
         );
 
-      // Gentle ambient motion on botanical branch & bird
       gsap.to("[data-hero-branch]", {
         rotation: 2.2,
         transformOrigin: "bottom left",
         duration: 4.5,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-
-      gsap.to("[data-hero-bird]", {
-        y: -6,
-        rotation: -2,
-        duration: 2.8,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
@@ -91,7 +64,6 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
     return () => ctx.revert();
   }, []);
 
-  // Subtle interactive mouse-parallax on desktop stage
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (prefersReducedMotion() || !stageRef.current || window.innerWidth < 1024)
       return;
@@ -101,8 +73,8 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
     const y = (e.clientY - rect.top) / rect.height - 0.5;
 
     gsap.to(stageRef.current, {
-      x: x * 14,
-      y: y * 8,
+      x: x * 10,
+      y: y * 5,
       duration: 0.6,
       ease: "power2.out",
     });
@@ -125,32 +97,59 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden paper-grain pt-24 sm:pt-28 lg:pt-32 h-screen"
+      className="relative overflow-hidden paper-grain pt-20 sm:pt-24 lg:pt-24"
     >
+      {/* Atmospheric Harvest & Making Background Video */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <SmartVideo
+          src="/videos/videoplayback.mp4"
+          poster="/images/NEW22.jpg"
+          priority="hero"
+          className="h-full w-full object-cover object-center opacity-85"
+        />
+        <div
+          style={{
+            background:
+              "linear-gradient(270deg, rgba(244,236,224,0.96) 0%, rgba(244,236,224,0.78) 38%, rgba(244,236,224,0.28) 65%, rgba(244,236,224,0) 88%)",
+          }}
+          className="hidden lg:block absolute inset-0"
+        />
+        <div
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(244,236,224,0.95) 0%, rgba(244,236,224,0.80) 48%, rgba(244,236,224,0.92) 100%)",
+          }}
+          className="lg:hidden absolute inset-0"
+        />
+      </div>
+
       {/* Decorative Botanical Branch (Bottom-Left) */}
       <div
         data-hero-branch
         aria-hidden="true"
-        className="pointer-events-none hidden sm:block absolute bottom-8
-         -left-2 w-20 lg:w-80 opacity-90"
+        className="pointer-events-none hidden lg:block absolute bottom-8 -left-2 w-24 opacity-90 z-10"
       >
-        <img src="/images/1.svg" alt="" className="w-full object-contain" />
+        <img
+          src={getWebpSrc("/images/mithila2/branch.png")}
+          srcSet={getWebpSrcSet("/images/mithila2/branch.png")}
+          sizes="96px"
+          width={900}
+          height={1200}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="w-full h-auto object-contain"
+        />
       </div>
 
-      <div className="relative mx-auto max-w-[1320px] px-6 sm:px-10 pb-8 sm:pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4">
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pb-6 sm:pb-8 lg:pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 lg:gap-4">
           {/* Left Heritage Typography */}
-          <div className="lg:col-span-4 relative z-10 text-center lg:text-left">
-            <div
-              data-hero-eyebrow
-              className="flex items-center justify-center lg:justify-start gap-3 text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#1E1B18]/80 mb-4"
-            >
-              <span className="h-px w-8 bg-[#6E1414]/50" />
-              <span>Roasted Makhana</span>
-              <span className="h-px w-8 bg-[#6E1414]/50" />
-            </div>
-
-            <h1 className="font-serif text-[2.6rem] sm:text-[3.5rem] xl:text-[4.1rem] font-bold tracking-[-0.02em] leading-[1.03] text-[#6E1414]">
+          <div className="lg:col-span-5 relative z-10 text-center lg:text-left pt-4 lg:pt-0 lg:pr-4">
+            <h1 className="font-serif text-[2.7rem] sm:text-[3.6rem] lg:text-[4.25rem] font-bold tracking-[-0.02em] leading-[1.03] text-[#6E1414]">
               <span className="block overflow-hidden">
                 <span data-hero-line className="block">
                   Makhana
@@ -165,18 +164,16 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
 
             <p
               data-hero-fade
-              className="mt-4 mx-auto lg:mx-0 text-[1rem] sm:text-[1.08rem] leading-[1.65] text-[#1E1B18]/85 max-w-sm"
+              className="mt-4 sm:mt-5 text-[0.98rem] sm:text-[1.08rem] lg:text-[1.12rem] leading-[1.6] text-[#1E1B18]/85 max-w-md mx-auto lg:mx-0"
             >
-              Tradition, nutrition and crunch in every bite.
+              Hand-harvested lotus seeds from Bihar&apos;s Mithila ponds, slow-roasted in olive oil
+              with real spices.
             </p>
 
-            <div
-              data-hero-fade
-              className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4"
-            >
+            <div data-hero-fade className="mt-6 sm:mt-7 flex items-center justify-center lg:justify-start">
               <Link
                 to="/flavours"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#6E1414] px-7 py-3.5 text-[0.9rem] font-semibold text-[#F4ECE0] transition-all duration-300 hover:bg-[#831A1A] hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#6E1414] px-7 sm:px-8 py-3 sm:py-3.5 text-[0.92rem] sm:text-[0.94rem] font-semibold text-[#F4ECE0] transition-all duration-300 hover:bg-[#831A1A] hover:-translate-y-0.5 shadow-[0_12px_24px_-12px_rgba(110,20,20,0.55)]"
               >
                 <span>Explore Range</span>
                 <ArrowRight
@@ -185,63 +182,42 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
                 />
               </Link>
             </div>
-
-            <p
-              data-hero-fade
-              className="mt-6 text-[0.74rem] sm:text-[0.76rem] font-medium uppercase tracking-[0.16em] text-[#5A5147]"
-            >
-              145 g Jars · 8.3–8.8g Protein / 100g · 0g Trans Fat
-            </p>
           </div>
 
-          {/* Centre: 4 Real POKHAR Jars (2x2 on mobile, 4-across on sm+) */}
-          <div ref={stageRef} className="lg:col-span-6 relative z-10">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-4 top-6 bottom-2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,250,240,0.92)_0%,rgba(232,216,191,0.35)_60%,transparent_80%)]"
-            />
-            <div className="relative mx-auto max-w-[640px]">
-              <div className="grid grid-cols-2 sm:grid-cols-4 items-end gap-4 sm:gap-3.5 px-2 sm:px-3">
-                {KOSHI_PRODUCTS.map((product) => (
-                  <button
-                    key={product.id}
-                    type="button"
-                    data-hero-jar
-                    onClick={() => onSelectProduct(product)}
-                    aria-label={`Inspect ${product.name} Roasted Makhana`}
-                    className="group relative flex flex-col items-center cursor-pointer focus:outline-none"
-                  >
-                    <img
-                      src={product.image}
-                      alt={`POKHAR Roasted Makhana — ${product.name}`}
-                      className="w-full max-w-[140px] sm:max-w-none h-auto object-contain drop-shadow-[0_14px_14px_rgba(30,27,24,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3 group-hover:scale-[1.03]"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="w-[74%] h-2.5 -mt-2 rounded-full bg-[#1E1B18]/28 blur-[4px] transition-all duration-500 group-hover:w-[60%] group-hover:opacity-60"
-                    />
-                  </button>
-                ))}
-              </div>
-              <div className="mt-1 h-[2px] w-full bg-gradient-to-r from-transparent via-[#6E1414]/25 to-transparent" />
+          {/* Right: Complete 4-Product Hero Showcase (hero.png / optimized hero.webp) */}
+          <div
+            ref={stageRef}
+            data-hero-stage
+            className="lg:col-span-7 relative z-10 w-full flex items-center justify-center lg:justify-end"
+          >
+            <div className="relative w-full max-w-[540px] sm:max-w-[660px] lg:max-w-[780px] flex items-center justify-center">
+              {/* Soft borderless ambient glow behind the pedestals so packs pop cleanly over the video */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-2 inset-y-4 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 60% 58% at 50% 55%, rgba(216,180,90,0.16) 0%, rgba(250,245,236,0.68) 46%, rgba(250,245,236,0) 76%)",
+                }}
+              />
+
+              <img
+                src="/images/hero.webp"
+                srcSet="/images/hero-320w.webp 320w, /images/hero-640w.webp 640w, /images/hero.webp 1400w"
+                sizes="(max-width: 639px) 94vw, (max-width: 1023px) 660px, 760px"
+                width={1400}
+                height={837}
+                alt="POKHAR Roasted Makhana full range — Classic Salted, Plain Makhana, Tangy Cheese, and Peri Peri displayed on stone pedestals with roasted lotus seeds"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="relative z-10 w-full h-auto object-contain drop-shadow-[0_18px_28px_rgba(30,27,24,0.22)]"
+              />
             </div>
           </div>
-
-          {/* Right: Mithila Woman + Flying Bird Inside Container */}
-          <div
-            data-hero-woman
-            aria-hidden="true"
-            className="hidden lg:flex lg:col-span-2 relative flex-col items-end justify-end self-end -mb-12"
-          ></div>
         </div>
       </div>
-      <div className="absolute right-0 bottom-5 w-full max-w-[415px]">
-        <img
-          src="/images/homeImage.png"
-          alt="Traditional Mithila greeting illustration"
-          className="w-full h-auto object-contain"
-        />
-      </div>
+
       {/* Repeating Mithila Border Strip */}
       <MithilaDivider variant="triangle" />
     </section>

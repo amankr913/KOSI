@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://www.pokhar.in/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/NEW22.jpg</image:loc>
+      <image:title>Mithila Makhana Harvest in Bihar</image:title>
+      <image:caption>Farmers in Bihar harvesting black Euryale ferox lotus seeds in woven baskets</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/new4.webp</image:loc>
+      <image:title>POKHAR Classic Salted Roasted Makhana</image:title>
+      <image:caption>Classic Salted (145 g) — A timeless, light and satisfying crunch</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/pokhar-peri-peri.webp</image:loc>
+      <image:title>POKHAR Peri Peri Roasted Makhana</image:title>
+      <image:caption>Peri Peri (145 g) — Bold, spicy and full of flavour</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/pokhar-cheese.webp</image:loc>
+      <image:title>POKHAR Tangy Cheese Roasted Makhana</image:title>
+      <image:caption>Tangy Cheese (145 g) — A rich and zesty cheese twist</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/pokhar-plain.webp</image:loc>
+      <image:title>POKHAR Unflavoured Roasted Makhana</image:title>
+      <image:caption>Plain Makhana (200 g) — Pure, simple and naturally nutritious</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.pokhar.in/images/mithila-orchards.webp</video:thumbnail_loc>
+      <video:title>Heartland of Bihar — Where India&apos;s Finest Euryale ferox Makhana Grows</video:title>
+      <video:description>Real footage from Bihar&apos;s wetland orchards showing the Mithila region where POKHAR lotus seeds are hand-harvested.</video:description>
+      <video:content_loc>https://www.pokhar.in/videos/bihar-makhana-origin.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-10T00:00:00+05:30</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.pokhar.in/images/about-makhana.webp</video:thumbnail_loc>
+      <video:title>From Seed to Makhana — Traditional Processing and Slow-Roasting</video:title>
+      <video:description>Step-by-step film showing how dark lotus seeds harvested underwater become crisp, white popped makhana slow-roasted in olive oil.</video:description>
+      <video:content_loc>https://www.pokhar.in/videos/how-makhana-is-made.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-12-10T00:00:00+05:30</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/flavours</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/new4.webp</image:loc>
+      <image:title>POKHAR Classic Salted Roasted Makhana (145 g)</image:title>
+      <image:caption>Slow-roasted in olive oil with Himalayan pink salt and a touch of black pepper for an effortless, clean crunch.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/pokhar-peri-peri.webp</image:loc>
+      <image:title>POKHAR Peri Peri Roasted Makhana (145 g)</image:title>
+      <image:caption>Coated in an aromatic blend of red chilli, dried mango, cumin, coriander, and warm spices for a vibrant kick.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/pokhar-cheese.webp</image:loc>
+      <image:title>POKHAR Tangy Cheese Roasted Makhana (145 g)</image:title>
+      <image:caption>Golden, savoury cheese notes paired with the airy crunch of roasted makhana—indulgent flavour without deep frying.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/pokhar-plain.webp</image:loc>
+      <image:title>POKHAR Unflavoured Roasted Makhana (200 g)</image:title>
+      <image:caption>Lightly roasted in small batches with nothing added—letting the natural crunch and subtle nuttiness of whole makhana shine.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/our-story</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/our-story.webp</image:loc>
+      <image:title>Slow-Roasted Mithila Makhana and Spices</image:title>
+      <image:caption>POKHAR origin story from the wetlands of Mithila, Bihar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/about-makhana.webp</image:loc>
+      <image:title>Slow-Roasted Makhana in a Carved Wooden Bowl</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.pokhar.in/images/NEW22.jpg</video:thumbnail_loc>
+      <video:title>Makhana Harvest &amp; Making — From Mithila Ponds to Popped Crunch</video:title>
+      <video:description>Inside the traditional underwater harvest and preparation of Euryale ferox lotus seeds (makhana) from Mithila&apos;s wetland ponds in Bihar, India.</video:description>
+      <video:content_loc>https://www.pokhar.in/videos/videoplayback.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-12-10T00:00:00+05:30</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/process</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/mithila-orchards.webp</image:loc>
+      <image:title>Makhana Orchards of Mithila, Bihar</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.pokhar.in/images/about-makhana.webp</video:thumbnail_loc>
+      <video:title>From Seed to Makhana — Traditional Processing and Slow-Roasting</video:title>
+      <video:description>Step-by-step film showing how dark lotus seeds harvested underwater become crisp, white popped makhana slow-roasted in olive oil.</video:description>
+      <video:content_loc>https://www.pokhar.in/videos/how-makhana-is-made.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-12-10T00:00:00+05:30</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/blog</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/blog/how-makhana-is-harvested-in-mithila-bihar</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/NEW22.jpg</image:loc>
+      <image:title>How Makhana Is Harvested in Mithila&apos;s Ponds</image:title>
+      <image:caption>Farmers in Bihar harvesting black Euryale ferox lotus seeds in woven baskets</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/blog/roasted-makhana-nutrition-protein-fibre-guide</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/about-makhana.webp</image:loc>
+      <image:title>Roasted Makhana Nutrition: Protein, Fibre, and Why Olive Oil Matters</image:title>
+      <image:caption>Slow-roasted POKHAR makhana served in a carved wooden bowl</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/blog/four-ways-to-enjoy-roasted-makhana-every-day</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/mithila-orchards.webp</image:loc>
+      <image:title>Four Ways to Enjoy Roasted Makhana Beyond Tea Time</image:title>
+      <image:caption>Traditional makhana harvest and preparation in Mithila, Bihar</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/blog/why-resealable-jars-keep-roasted-makhana-crisp</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.pokhar.in/images/our-story.webp</image:loc>
+      <image:title>Why We Pack POKHAR Makhana in 145 g Resealable Jars</image:title>
+      <image:caption>Slow-roasted makhana with whole natural spices</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pokhar.in/contact</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

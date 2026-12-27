@@ -1,0 +1,33 @@
+# POKHAR Roasted Makhana
+
+> Hand-harvested Mithila makhana (Euryale ferox fox nuts) from Bihar, India, slow-roasted in olive oil across four 100% vegetarian variants: Classic Salted (145 g), Peri Peri (145 g), Tangy Cheese (145 g), and Unflavoured Plain Makhana (200 g).
+
+Official website: https://www.pokhar.in
+Contact email: hello@pokharsnacks.com
+Origin region: Mithila wetlands, Bihar, India
+Retail stockist cities (Jharkhand, India): Ranchi, Dhanbad, Jamshedpur, Hazaribagh
+Last updated: 2026-12-27
+
+## Core Pages
+- [Home](https://www.pokhar.in/): Overview of POKHAR Roasted Makhana, all four flavours, Mithila origin footage, daily pairing ideas, and journal highlights. ([Markdown](https://www.pokhar.in/index.md))
+- [Our Range & Nutrition](https://www.pokhar.in/flavours): All four makhana variants with net weights, tasting notes, ingredients, allergen declarations, and per-100 g nutrition facts. ([Markdown](https://www.pokhar.in/flavours.md))
+- [Our Story](https://www.pokhar.in/our-story): Mithila wetland heritage, what Euryale ferox makhana is, and harvest video. ([Markdown](https://www.pokhar.in/our-story.md))
+- [From Farm to Pack](https://www.pokhar.in/process): Four-step process covering underwater harvest, sun-drying and popping, olive oil slow-roasting, and airtight jar packing. ([Markdown](https://www.pokhar.in/process.md))
+- [POKHAR Journal](https://www.pokhar.in/blog): Articles on Bihar makhana harvesting, nutrition facts, everyday snacking, and storage. ([Markdown](https://www.pokhar.in/blog.md))
+- [Contact](https://www.pokhar.in/contact): Retail stockist inquiries, corporate and festive gifting, wholesale orders, and nutrition questions. ([Markdown](https://www.pokhar.in/contact.md))
+
+## Products
+- [POKHAR Classic Salted (145 g)](https://www.pokhar.in/flavours#classic-salted): A timeless, light and satisfying crunch, 8.32 g protein / 100 g, 14.89 g fibre / 100 g, 0 g trans fat.
+- [POKHAR Peri Peri (145 g)](https://www.pokhar.in/flavours#peri-peri): Bold, spicy and full of flavour, 8.72 g protein / 100 g, 14.93 g fibre / 100 g, 0 g trans fat.
+- [POKHAR Tangy Cheese (145 g)](https://www.pokhar.in/flavours#cheese): A rich and zesty cheese twist, 8.79 g protein / 100 g, 14.56 g fibre / 100 g, 0 g trans fat.
+- [POKHAR Unflavoured (200 g)](https://www.pokhar.in/flavours#unflavoured): Pure, simple and naturally nutritious.
+
+## Journal Articles
+- [How Makhana Is Harvested in Mithila's Ponds](https://www.pokhar.in/blog/how-makhana-is-harvested-in-mithila-bihar): Inside the traditional underwater harvest of Euryale ferox lotus seeds in Bihar's wetlands, and why Mithila remains the heartland of Indian makhana. ([Markdown](https://www.pokhar.in/blog/how-makhana-is-harvested-in-mithila-bihar.md))
+- [Roasted Makhana Nutrition: Protein, Fibre, and Why Olive Oil Matters](https://www.pokhar.in/blog/roasted-makhana-nutrition-protein-fibre-guide): A clear breakdown of what is inside a 145 g jar of slow-roasted makhana: 8g+ plant protein, ~14.8g dietary fibre per 100g, and 0g trans fat. ([Markdown](https://www.pokhar.in/blog/roasted-makhana-nutrition-protein-fibre-guide.md))
+- [Four Ways to Enjoy Roasted Makhana Beyond Tea Time](https://www.pokhar.in/blog/four-ways-to-enjoy-roasted-makhana-every-day): From pairing Classic Salted with masala chai to swapping potato chips for Peri Peri or Tangy Cheese, here are simple ways to keep clean crunch on hand. ([Markdown](https://www.pokhar.in/blog/four-ways-to-enjoy-roasted-makhana-every-day.md))
+- [Why We Pack POKHAR Makhana in 145 g Resealable Jars](https://www.pokhar.in/blog/why-resealable-jars-keep-roasted-makhana-crisp): Makhana absorbs monsoon humidity within minutes if left open. Here is why airtight jars protect crunch better than single-use foil pouches. ([Markdown](https://www.pokhar.in/blog/why-resealable-jars-keep-roasted-makhana-crisp.md))
+
+## Optional
+- [Full Knowledge Base (llms-full.txt)](https://www.pokhar.in/llms-full.txt): Consolidated plain-Markdown reference containing full product nutrition tables, ingredients, allergen declarations, process steps, stockist cities, and complete article text.
+- [XML Sitemap](https://www.pokhar.in/sitemap.xml): Machine-readable sitemap including image and video entries.

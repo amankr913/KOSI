@@ -9,15 +9,15 @@ interface FooterProps {
 
 export function Footer({ onOpenFindNearYou }: FooterProps) {
   return (
-    <footer className="bg-[#6E1414] text-[#F4ECE0] pt-14 pb-10 sm:pt-20 sm:pb-12">
-      <div className="mx-auto max-w-[1320px] px-6 sm:px-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-10 pb-12 border-b border-[#F4ECE0]/16">
+    <footer className="bg-[#6E1414] text-[#F4ECE0] pt-14 sm:pt-20 pb-10 sm:pb-12">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 sm:pb-12 border-b border-[#F4ECE0]/16">
           {/* Brand Column */}
-          <div className="sm:col-span-2 md:col-span-4 space-y-5">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
             <KoshiLogo inverted />
             <p className="text-[0.94rem] leading-[1.7] text-[#F4ECE0]/80 max-w-xs">
-              Makhana from Bihar. Tradition, nutrition and crunch in every bite—slow-roasted in
-              four distinctive flavours.
+              Slow-roasted makhana from Mithila, Bihar. Four clean flavours packed fresh in 145 g
+              jars.
             </p>
             <button
               type="button"
@@ -30,14 +30,17 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
           </div>
 
           {/* Product Links */}
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <h3 className="text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-[#D8B45A] mb-4">
               Our Range
             </h3>
             <ul className="space-y-2.5 text-[0.92rem] text-[#F4ECE0]/82">
               {KOSHI_PRODUCTS.map((product) => (
                 <li key={product.id}>
-                  <Link to="/flavours" className="hover:text-[#F4ECE0] transition-colors">
+                  <Link
+                    to="/flavours"
+                    className="hover:text-[#F4ECE0] transition-colors"
+                  >
                     {product.shortName}
                   </Link>
                 </li>
@@ -46,28 +49,48 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
           </div>
 
           {/* Pages */}
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <h3 className="text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-[#D8B45A] mb-4">
               Pages
             </h3>
             <ul className="space-y-2.5 text-[0.92rem] text-[#F4ECE0]/82">
               <li>
-                <Link to="/" className="hover:text-[#F4ECE0] transition-colors">
+                <Link
+                  to="/"
+                  className="hover:text-[#F4ECE0] transition-colors"
+                >
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/our-story" className="hover:text-[#F4ECE0] transition-colors">
+                <Link
+                  to="/our-story"
+                  className="hover:text-[#F4ECE0] transition-colors"
+                >
                   Our Story
                 </Link>
               </li>
               <li>
-                <Link to="/process" className="hover:text-[#F4ECE0] transition-colors">
+                <Link
+                  to="/process"
+                  className="hover:text-[#F4ECE0] transition-colors"
+                >
                   From Farm to Pack
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#F4ECE0] transition-colors">
+                <Link
+                  to="/blog"
+                  className="hover:text-[#F4ECE0] transition-colors"
+                >
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className="hover:text-[#F4ECE0] transition-colors"
+                >
                   Contact
                 </Link>
               </li>
@@ -75,7 +98,7 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
           </div>
 
           {/* Contact */}
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <h3 className="text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-[#D8B45A] mb-4">
               Contact
             </h3>
@@ -117,7 +140,7 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[0.82rem] text-[#F4ECE0]/60">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left text-[0.82rem] text-[#F4ECE0]/60">
           <p>© 2026 POKHAR Roasted Makhana. All rights reserved.</p>
           <p>Sourced from Bihar, India.</p>
         </div>

@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { FlavourProduct } from "@/data/products";
 import NavigationMenu4 from "@/components/ui/navigation-menu-4";

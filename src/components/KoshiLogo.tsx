@@ -12,7 +12,7 @@ export function KoshiLogo({ className = "", inverted = false }: KoshiLogoProps) 
   return (
     <span className={`inline-flex flex-col items-start leading-none select-none ${className}`}>
       <span
-        className={`inline-flex items-start font-bold tracking-[-0.04em] italic ${textColor} text-[1.45rem] sm:text-[1.6rem]`}
+        className={`inline-flex items-start font-bold tracking-[-0.04em] italic ${textColor} text-[1.6rem]`}
       >
         POKHAR
         <sup className="ml-0.5 mt-1 text-[0.55rem] font-semibold not-italic tracking-normal opacity-80">

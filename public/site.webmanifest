@@ -1,0 +1,20 @@
+{
+  "name": "POKHAR Roasted Makhana",
+  "short_name": "POKHAR",
+  "description": "Hand-harvested Mithila makhana from Bihar, slow-roasted in olive oil across four clean flavours: Classic Salted, Peri Peri, Tangy Cheese, and Plain Makhana.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#F4ECE0",
+  "theme_color": "#6E1414",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
