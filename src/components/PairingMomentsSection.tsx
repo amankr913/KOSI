@@ -144,7 +144,7 @@ export function PairingMomentsSection({ onSelectProduct }: PairingMomentsSection
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#1E1B18]/10 flex items-center justify-between gap-3">
+                <div className="mt-6 pt-4 border-t border-[#1E1B18]/10 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                   <span className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#5A5147]">
                     {moment.highlight}
                   </span>

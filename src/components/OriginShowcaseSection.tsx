@@ -33,11 +33,23 @@ const ORIGIN_VIDEOS: [VideoItem, VideoItem] = [
 
 export function OriginShowcaseSection() {
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
+  const [videoError, setVideoError] = useState(false);
+  const [videoKey, setVideoKey] = useState(0);
+
+  const openVideo = (item: VideoItem) => {
+    setVideoError(false);
+    setActiveVideo(item);
+  };
+
+  const closeVideo = () => {
+    setVideoError(false);
+    setActiveVideo(null);
+  };
 
   useEffect(() => {
     if (!activeVideo) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveVideo(null);
+      if (e.key === "Escape") closeVideo();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -47,38 +59,38 @@ export function OriginShowcaseSection() {
     <section
       id="origin-showcase"
       aria-labelledby="origin-showcase-heading"
-      className="relative overflow-hidden texture-mithila-lattice border-y border-[#6E1414]/20 py-18"
+      className="relative overflow-hidden texture-mithila-lattice border-y border-[#6E1414]/20 py-12 sm:py-16 lg:py-18"
     >
-      <div className="mx-auto max-w-[1260px] px-10">
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-8 lg:px-10">
         {/* Print-Editorial Header */}
-        <div className="flex flex-row items-end justify-between gap-8 pb-6 border-b border-[#1E1B18]/18">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8 pb-6 border-b border-[#1E1B18]/18">
           <div>
             <p className="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-[#6E1414]">
               Field Notes · Bihar, India
             </p>
             <h2
               id="origin-showcase-heading"
-              className="mt-2 font-serif text-[2.75rem] font-bold tracking-[-0.02em] leading-[1.06] text-[#1E1B18]"
+              className="mt-2 font-serif text-[2rem] sm:text-[2.4rem] lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-[1.06] text-[#1E1B18]"
             >
               From the Ponds of Mithila
             </h2>
           </div>
 
-          <p className="text-[0.95rem] leading-[1.6] text-[#5A5147] max-w-sm text-right">
+          <p className="text-[0.92rem] sm:text-[0.95rem] leading-[1.6] text-[#5A5147] max-w-sm lg:text-right">
             Real footage and photographs from Bihar&apos;s wetland orchards. Click either film to
             watch with sound.
           </p>
         </div>
 
-        {/* Fixed-Height 3-Column Editorial Spread: [Video 1] [Photo 1 / Photo 2] [Video 2] */}
-        <div className="mt-10 grid grid-cols-12 gap-7 h-[560px]">
+        {/* Fixed-Height 3-Column Editorial Spread on Desktop; Responsive Stack on Mobile/Tablet */}
+        <div className="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7 lg:h-[560px]">
           {/* Left Portrait Film */}
-          <figure className="col-span-4 flex flex-col h-full min-h-0">
+          <figure className="lg:col-span-4 flex flex-col lg:h-full min-h-0">
             <button
               type="button"
-              onClick={() => setActiveVideo(ORIGIN_VIDEOS[0])}
+              onClick={() => openVideo(ORIGIN_VIDEOS[0])}
               aria-label={`Watch ${ORIGIN_VIDEOS[0].title} with sound`}
-              className="group relative flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#1E1B18] p-1.5 cursor-pointer"
+              className="group relative aspect-[4/4.6] sm:aspect-[4/5] lg:aspect-auto lg:flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#1E1B18] p-1.5 cursor-pointer"
             >
               <div className="relative w-full h-full overflow-hidden">
                 <SmartVideo
@@ -107,9 +119,9 @@ export function OriginShowcaseSection() {
           </figure>
 
           {/* Center Stacked Real Origin Photos */}
-          <div className="col-span-4 grid grid-rows-2 gap-6 h-full min-h-0">
-            <figure className="flex flex-col h-full min-h-0">
-              <div className="relative flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#EDE5D6] p-1.5">
+          <div className="md:col-span-2 lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 gap-6 lg:h-full min-h-0 order-3 lg:order-2">
+            <figure className="flex flex-col lg:h-full min-h-0">
+              <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#EDE5D6] p-1.5">
                 <div className="relative w-full h-full overflow-hidden">
                   <img
                     src="/images/mithila-orchards-640w.webp"
@@ -135,13 +147,13 @@ export function OriginShowcaseSection() {
               </figcaption>
             </figure>
 
-            <figure className="flex flex-col h-full min-h-0">
-              <div className="relative flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#EDE5D6] p-1.5">
+            <figure className="flex flex-col lg:h-full min-h-0">
+              <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#EDE5D6] p-1.5">
                 <div className="relative w-full h-full overflow-hidden">
                   <img
                     src={getWebpSrc("/images/our-story.jpg")}
                     srcSet={getWebpSrcSet("/images/our-story.jpg")}
-                    sizes="390px"
+                    sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 390px"
                     width={1152}
                     height={864}
                     alt="Slow-roasted makhana paired with natural spices"
@@ -166,12 +178,12 @@ export function OriginShowcaseSection() {
           </div>
 
           {/* Right Portrait Film */}
-          <figure className="col-span-4 flex flex-col h-full min-h-0">
+          <figure className="lg:col-span-4 flex flex-col lg:h-full min-h-0 order-2 lg:order-3">
             <button
               type="button"
-              onClick={() => setActiveVideo(ORIGIN_VIDEOS[1])}
+              onClick={() => openVideo(ORIGIN_VIDEOS[1])}
               aria-label={`Watch ${ORIGIN_VIDEOS[1].title} with sound`}
-              className="group relative flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#1E1B18] p-1.5 cursor-pointer"
+              className="group relative aspect-[4/4.6] sm:aspect-[4/5] lg:aspect-auto lg:flex-1 min-h-0 w-full overflow-hidden rounded-sm border border-[#1E1B18]/22 bg-[#1E1B18] p-1.5 cursor-pointer"
             >
               <div className="relative w-full h-full overflow-hidden">
                 <SmartVideo
@@ -207,31 +219,63 @@ export function OriginShowcaseSection() {
           role="dialog"
           aria-modal="true"
           aria-label={activeVideo.title}
-          onClick={() => setActiveVideo(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/80 backdrop-blur-xs p-6"
+          onClick={closeVideo}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/80 backdrop-blur-xs p-4 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{ maxHeight: "calc(var(--shell-min-h, 100vh) * 0.9)" }}
-            className="relative flex flex-col overflow-hidden rounded-sm border border-[#D8B45A]/60 bg-[#1E1B18] shadow-2xl"
+            className="relative flex flex-col max-h-[90dvh] overflow-hidden rounded-sm border border-[#D8B45A]/60 bg-[#1E1B18] shadow-2xl"
           >
             <button
               type="button"
-              onClick={() => setActiveVideo(null)}
+              onClick={closeVideo}
               aria-label="Close video player"
               className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1E1B18]/75 border border-[#F4ECE0]/25 text-[#F4ECE0] hover:bg-[#6E1414] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <video
-              src={activeVideo.src}
-              controls
-              autoPlay
-              playsInline
-              style={{ maxHeight: "calc(var(--shell-min-h, 100vh) * 0.78)" }}
-              className="w-auto max-w-[460px] object-contain bg-black"
-            />
+            {videoError ? (
+              <div
+                role="alert"
+                className="flex flex-col items-center justify-center gap-4 px-8 py-14 text-center text-[#F4ECE0] w-[min(92vw,380px)]"
+              >
+                <p className="font-serif text-lg font-bold">Video unavailable</p>
+                <p className="text-sm text-[#F4ECE0]/75">
+                  We could not load this video. Check your connection and try again.
+                </p>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVideoError(false);
+                      setVideoKey((k) => k + 1);
+                    }}
+                    className="rounded-full bg-[#F4ECE0] px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6E1414] hover:bg-[#D8B45A] cursor-pointer"
+                  >
+                    Retry
+                  </button>
+                  <button
+                    type="button"
+                    onClick={closeVideo}
+                    className="rounded-full border border-[#F4ECE0]/35 px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#F4ECE0] hover:bg-[#F4ECE0]/15 cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <video
+                key={videoKey}
+                src={activeVideo.src}
+                poster={activeVideo.poster}
+                controls
+                autoPlay
+                playsInline
+                onError={() => setVideoError(true)}
+                className="w-auto max-w-[min(92vw,460px)] max-h-[78dvh] object-contain bg-black"
+              />
+            )}
 
             <div className="px-5 py-3 bg-[#1E1B18] text-[#F4ECE0] border-t border-[#F4ECE0]/10">
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#D8B45A]">

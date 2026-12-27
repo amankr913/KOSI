@@ -9,7 +9,7 @@ export function MithilaDivider({ variant = "triangle", className = "" }: Mithila
   return (
     <div
       aria-hidden="true"
-      className={`w-full h-9 ${
+      className={`w-full h-7 sm:h-9 ${
         variant === "triangle" ? "mithila-border-strip" : "mithila-footer-border"
       } ${className}`}
     />

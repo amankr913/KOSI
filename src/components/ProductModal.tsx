@@ -11,6 +11,8 @@ interface ProductModalProps {
 
 export function ProductModal({ product, onClose, onFindNearYou }: ProductModalProps) {
   const [view, setView] = useState<"overview" | "nutrition" | "label">("overview");
+  const [imgFailed, setImgFailed] = useState(false);
+  const [labelFailed, setLabelFailed] = useState(false);
 
   useEffect(() => {
     if (!product) return;
@@ -47,8 +49,7 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ maxHeight: "calc(var(--shell-min-h, 100vh) * 0.9)" }}
-        className="relative w-full max-w-4xl overflow-y-auto overscroll-contain rounded-xl bg-[#FAF5EC] border border-[#1E1B18]/15 shadow-2xl"
+        className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#FAF5EC] border border-[#1E1B18]/15 shadow-2xl"
       >
         <button
           type="button"
@@ -65,15 +66,22 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
             style={{ backgroundColor: product.accentBg }}
             className="md:col-span-5 flex flex-col items-center justify-center p-6 sm:p-10 border-b md:border-b-0 md:border-r border-[#1E1B18]/10"
           >
-            <img
-              src={getWebpSrc(product.image)}
-              srcSet={getWebpSrcSet(product.image)}
-              sizes="(max-width: 767px) 150px, 192px"
-              width={product.imageWidth}
-              height={product.imageHeight}
-              alt={`POKHAR Roasted Makhana — ${product.name}`}
-              className="w-auto max-w-[150px] sm:max-w-[192px] max-h-[210px] sm:max-h-[270px] object-contain drop-shadow-[0_18px_22px_rgba(30,27,24,0.18)]"
-            />
+            {imgFailed ? (
+              <div className="flex h-[210px] w-full max-w-[192px] items-center justify-center rounded-lg border border-[#1E1B18]/12 bg-[#F4ECE0]/70 px-4 text-center text-xs font-medium text-[#5A5147]">
+                Product photo unavailable
+              </div>
+            ) : (
+              <img
+                src={getWebpSrc(product.image)}
+                srcSet={getWebpSrcSet(product.image)}
+                sizes="(max-width: 767px) 150px, 192px"
+                width={product.imageWidth}
+                height={product.imageHeight}
+                alt={`POKHAR Roasted Makhana — ${product.name}`}
+                onError={() => setImgFailed(true)}
+                className="w-auto max-w-[150px] sm:max-w-[192px] max-h-[210px] sm:max-h-[270px] object-contain drop-shadow-[0_18px_22px_rgba(30,27,24,0.18)]"
+              />
+            )}
             <p className="mt-3 sm:mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#1E1B18]/65">
               Net Wt. {product.netWeight}
             </p>
@@ -231,11 +239,22 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
                     Official POKHAR die-cut jar label for {product.name}.
                   </p>
                   <div className="w-full bg-[#F4ECE0] border border-[#1E1B18]/12 p-3">
-                    <img
-                      src={product.labelImage}
-                      alt={`POKHAR ${product.name} official jar label`}
-                      className="w-full h-auto object-contain"
-                    />
+                    {labelFailed ? (
+                      <div
+                        role="alert"
+                        className="py-8 text-center text-sm text-[#5A5147]"
+                      >
+                        Label image could not be loaded. Switch to the Nutrition &amp; Ingredients
+                        tab for full details.
+                      </div>
+                    ) : (
+                      <img
+                        src={product.labelImage}
+                        alt={`POKHAR ${product.name} official jar label`}
+                        onError={() => setLabelFailed(true)}
+                        className="w-full h-auto object-contain"
+                      />
+                    )}
                   </div>
                 </div>
               )}

@@ -45,9 +45,9 @@ export const KOSHI_PRODUCTS: FlavourProduct[] = [
       "Slow-roasted in olive oil with Himalayan pink salt and a touch of black pepper for an effortless, clean crunch.",
     tastingNotes: "Balanced savoury warmth, crisp bite, clean finish.",
     pairing: "Afternoon chai, travel, and effortless entertaining.",
-    image: "/images/pokhar-salted.png",
-    imageWidth: 640,
-    imageHeight: 1009,
+    image: "/images/new4.webp",
+    imageWidth: 1664,
+    imageHeight: 2496,
     labelImage: "/images/label-salted.png",
     ingredients:
       "Makhana, olive oil, edible oil, Black pepper, Pink Salt, Milk solid, Maltodextrin, Hydrolysed vegetable protein (Peanuts), Flavour Enhancer (INS 635).",

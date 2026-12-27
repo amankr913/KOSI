@@ -1,9 +1,10 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blogs";
 import { useSeo } from "@/lib/seo";
 import { getBlogPostSeo } from "@/lib/seoData";
 import { useSiteShell } from "@/components/SiteShell";
+import { BackButton } from "@/components/BackButton";
 import { CtaBannerSection } from "@/components/CtaBannerSection";
 
 export function BlogPostPage() {
@@ -18,23 +19,53 @@ export function BlogPostPage() {
     matchedPost
       ? postSeo
       : {
-          ...postSeo,
+          title: "Article Not Found",
+          description: "The requested article could not be found in the POKHAR Journal.",
+          path: slug ? `/blog/${slug}` : "/blog",
           robots: "noindex, follow",
         }
   );
 
+  if (!matchedPost) {
+    return (
+      <div className="pt-[64px] lg:pt-[72px] flex-1 flex flex-col justify-between">
+        <section className="paper-grain py-14 sm:py-20 flex-1 flex items-center">
+          <div className="mx-auto max-w-[640px] px-4 sm:px-8 text-center">
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#6E1414]">
+              POKHAR Journal
+            </p>
+            <h1 className="mt-2 font-serif text-[2.2rem] sm:text-[2.8rem] font-bold text-[#1E1B18]">
+              Article Not Found
+            </h1>
+            <p className="mt-3 text-[0.98rem] leading-[1.65] text-[#5A5147]">
+              We couldn&apos;t find that story. Head back to the journal to browse all articles.
+            </p>
+            <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <BackButton
+                fallbackTo="/blog"
+                label="Back to Journal"
+                className="w-full sm:w-auto justify-center px-6 py-3 text-sm normal-case tracking-normal"
+              />
+              <Link
+                to="/"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[#6E1414] px-6 py-3 text-sm font-semibold text-[#F4ECE0] hover:bg-[#831A1A] transition-colors"
+              >
+                Back to Home
+              </Link>
+            </div>
+          </div>
+        </section>
+        <CtaBannerSection onOpenFindNearYou={openFindNearYou} />
+      </div>
+    );
+  }
+
   return (
-    <div className="pt-[96px] sm:pt-[104px] md:pt-[72px] flex-1 flex flex-col justify-between">
+    <div className="pt-[64px] lg:pt-[72px] flex-1 flex flex-col justify-between">
       <article className="paper-grain py-10 sm:py-16">
         <div className="mx-auto max-w-[820px] px-4 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-6">
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#6E1414] hover:underline"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Journal</span>
-            </Link>
+            <BackButton fallbackTo="/blog" label="Back to Journal" />
           </nav>
 
           <header>

@@ -44,12 +44,12 @@ export function FlavoursSection({
     <section
       id="our-range"
       ref={sectionRef}
-      className="relative overflow-hidden paper-grain py-18"
+      className="relative overflow-hidden paper-grain py-12 sm:py-16 lg:py-18"
     >
       {/* Flanking Mithila Flowering Branches */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-8 -left-2 w-24 opacity-90"
+        className="pointer-events-none hidden sm:block absolute top-8 -left-2 w-16 md:w-20 lg:w-24 opacity-90"
       >
         <img
           src={getWebpSrc("/images/mithila2/branch.png")}
@@ -65,7 +65,7 @@ export function FlavoursSection({
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-8 -right-2 w-24 opacity-90"
+        className="pointer-events-none hidden sm:block absolute top-8 -right-2 w-16 md:w-20 lg:w-24 opacity-90"
       >
         <img
           src={getWebpSrc("/images/mithila2/branch.png")}

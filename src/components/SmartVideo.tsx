@@ -37,6 +37,7 @@ export function SmartVideo({
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isVisible, setIsVisible] = useState(priority === "hero");
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   // Decide when to attach src so videos never contend with initial page paint
   useEffect(() => {
@@ -121,19 +122,20 @@ export function SmartVideo({
   // Play when visible & loaded; pause when scrolled away
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !shouldLoad) return;
+    if (!video || !shouldLoad || hasError) return;
 
     if (isVisible) {
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
           // Autoplay may be blocked in low-power modes; poster remains visible
+          setIsPlaying(false);
         });
       }
     } else {
       video.pause();
     }
-  }, [shouldLoad, isVisible]);
+  }, [shouldLoad, isVisible, hasError]);
 
   return (
     <div ref={containerRef} className="relative h-full w-full overflow-hidden">
@@ -152,18 +154,22 @@ export function SmartVideo({
       />
       <video
         ref={videoRef}
-        src={shouldLoad ? src : undefined}
+        src={shouldLoad && !hasError ? src : undefined}
         muted
         loop
         playsInline
         preload="none"
         aria-hidden="true"
         onPlaying={() => setIsPlaying(true)}
+        onError={() => {
+          setHasError(true);
+          setIsPlaying(false);
+        }}
         className={cn(
           "absolute inset-0",
           className,
           "transition-[opacity,transform] duration-500",
-          !isPlaying && "opacity-0"
+          (!isPlaying || hasError) && "opacity-0"
         )}
       />
     </div>

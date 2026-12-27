@@ -10,6 +10,6 @@ export function getWebpSrc(src: string): string {
 }
 
 export function getWebpSrcSet(src: string): string {
-  const base = src.replace(/\.(png|jpe?g)$/i, "");
+  const base = src.replace(/\.(png|jpe?g|webp)$/i, "");
   return `${base}-320w.webp 320w, ${base}-640w.webp 640w, ${base}.webp 1200w`;
 }
