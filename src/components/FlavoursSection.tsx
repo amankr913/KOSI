@@ -49,11 +49,11 @@ export function FlavoursSection({
       {/* Flanking Mithila Flowering Branches */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden sm:block absolute top-8 -left-2 w-16 md:w-20 lg:w-24 opacity-90"
+        className="pointer-events-none hidden sm:block absolute top-8 -left-2 w-16 md:w-20 lg:w-78 opacity-90"
       >
         <img
-          src={getWebpSrc("/images/mithila2/branch.png")}
-          srcSet={getWebpSrcSet("/images/mithila2/branch.png")}
+          src={getWebpSrc("/images/2.svg")}
+          // srcSet={getWebpSrcSet("/images/mithila2/branch.png")}
           sizes="96px"
           width={900}
           height={1200}
@@ -65,11 +65,11 @@ export function FlavoursSection({
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden sm:block absolute top-8 -right-2 w-16 md:w-20 lg:w-24 opacity-90"
+        className="pointer-events-none hidden sm:block absolute top-8 -right-2 w-16 md:w-20 lg:w-74 opacity-90 rotate-y-180"
       >
         <img
-          src={getWebpSrc("/images/mithila2/branch.png")}
-          srcSet={getWebpSrcSet("/images/mithila2/branch.png")}
+          src={getWebpSrc("/images/3.svg")}
+          // srcSet={getWebpSrcSet("/images/mithila2/branch.png")}
           sizes="96px"
           width={900}
           height={1200}
