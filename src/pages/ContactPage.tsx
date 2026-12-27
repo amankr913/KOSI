@@ -35,7 +35,7 @@ export function ContactPage() {
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(trimmedEmail)) {
       setError("Please enter a valid email address.");
       return;
     }
@@ -62,6 +62,7 @@ export function ContactPage() {
           _subject: `[POKHAR Contact] ${topic} — ${trimmedName}`,
           _replyto: trimmedEmail,
           _template: "table",
+          _captcha: "false",
         }),
       });
 
@@ -70,7 +71,13 @@ export function ContactPage() {
         response.ok && (data?.success === true || data?.success === "true");
 
       if (!isSuccess) {
-        throw new Error(data?.message || "Failed to send message. Please try again.");
+        const msg = typeof data?.message === "string" ? data.message : "";
+        if (/activat/i.test(msg)) {
+          throw new Error(
+            "This contact form is awaiting one-time activation by the site owner. Please email us directly below for now."
+          );
+        }
+        throw new Error(msg || "Failed to send message. Please try again.");
       }
 
       if (analytics) {
@@ -291,7 +298,7 @@ export function ContactPage() {
                           href={mailtoFallbackHref}
                           className="mt-1 inline-block font-semibold underline underline-offset-4"
                         >
-                          Open in your email app ({CONTACT_EMAIL}) →
+                          Open in your email app →
                         </a>
                       </div>
                     </div>
