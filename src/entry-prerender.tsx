@@ -11,6 +11,7 @@ import { BlogPage } from "@/pages/BlogPage";
 import { BlogPostPage } from "@/pages/BlogPostPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { LoginPage } from "@/pages/LoginPage";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { BLOG_POSTS, type BlogPost } from "@/data/blogs";
 import { KOSHI_PRODUCTS } from "@/data/products";
 import { getWebpSrc } from "@/lib/utils";
@@ -60,7 +61,7 @@ export function renderRoute(url: string): string {
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="*" element={<HomePage isNotFound />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </SiteShell>
       </AuthProvider>

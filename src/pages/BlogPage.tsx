@@ -5,6 +5,7 @@ import { BLOG_POSTS, type BlogPost } from "@/data/blogs";
 import { useSeo } from "@/lib/seo";
 import { getBlogSeo } from "@/lib/seoData";
 import { useSiteShell } from "@/components/SiteShell";
+import { BackButton } from "@/components/BackButton";
 import { CtaBannerSection } from "@/components/CtaBannerSection";
 
 const CATEGORIES: Array<"All" | BlogPost["category"]> = [
@@ -26,9 +27,12 @@ export function BlogPage() {
       : BLOG_POSTS.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="pt-[96px] sm:pt-[104px] md:pt-[72px] flex-1 flex flex-col justify-between">
+    <div className="pt-[64px] lg:pt-[72px] flex-1 flex flex-col justify-between">
       <section className="paper-grain py-12 sm:py-16">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8 lg:px-10">
+          <div className="mb-6">
+            <BackButton fallbackTo="/" label="Back to Home" />
+          </div>
           <div className="max-w-2xl">
             <div className="flex items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[#6E1414]">
               <span className="h-px w-6 bg-[#6E1414]/45" />

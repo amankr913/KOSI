@@ -52,7 +52,7 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
     <section
       id="our-origin"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#6E1414] text-[#F4ECE0] pt-18 pb-0"
+      className="relative overflow-hidden bg-[#6E1414] text-[#F4ECE0] pt-12 sm:pt-16 lg:pt-18 pb-0"
     >
       <div aria-hidden="true" className="h-px w-full bg-[#D8B45A]/30" />
 
@@ -111,8 +111,6 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
             <div data-origin-text className="mt-8">
               <Link
                 to="/our-story"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 rounded-full border border-[#F4ECE0]/55 px-6 py-2.5 text-[0.88rem] font-medium text-[#F4ECE0] transition-colors hover:bg-[#F4ECE0] hover:text-[#6E1414]"
               >
                 <span>Our Story</span>
@@ -136,7 +134,7 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
               />
 
               {/* Upper Arch Crest: Lotus + Flying Birds */}
-              <div className="relative flex items-center justify-center gap-14 pt-2">
+              <div className="relative flex items-center justify-center gap-6 sm:gap-10 lg:gap-14 pt-2">
                 <img
                   src={getWebpSrc("/images/mithila2/bird.png")}
                   srcSet={getWebpSrcSet("/images/mithila2/bird.png")}
@@ -146,7 +144,7 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="w-11 h-11 object-contain opacity-80"
+                  className="w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 object-contain opacity-80"
                 />
                 <img
                   src={getWebpSrc("/images/mithila2/lotus.png")}
@@ -157,7 +155,7 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="w-20 h-20 object-contain"
+                  className="w-14 h-14 sm:w-18 sm:h-18 lg:w-20 lg:h-20 object-contain"
                 />
                 <img
                   src={getWebpSrc("/images/mithila2/bird.png")}
@@ -168,7 +166,7 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="w-11 h-11 object-contain opacity-80 -scale-x-100"
+                  className="w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 object-contain opacity-80 -scale-x-100"
                 />
               </div>
 
@@ -177,7 +175,7 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
                 <img
                   src={getWebpSrc("/images/mithila2/bihar-village.png")}
                   srcSet={getWebpSrcSet("/images/mithila2/bihar-village.png")}
-                  sizes="570px"
+                  sizes="(max-width: 639px) 90vw, 570px"
                   width={1200}
                   height={535}
                   alt="Traditional Mithila village landscape in Bihar"
@@ -195,7 +193,7 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
                   alt="Mithila woman carrying earthen pot and lotus"
                   loading="lazy"
                   decoding="async"
-                  className="pointer-events-none absolute bottom-1 left-6 w-26 h-auto object-contain drop-shadow-[0_6px_10px_rgba(30,27,24,0.18)]"
+                  className="pointer-events-none absolute bottom-1 left-2 sm:left-5 lg:left-6 w-14 sm:w-20 lg:w-26 h-auto object-contain drop-shadow-[0_6px_10px_rgba(30,27,24,0.18)]"
                 />
               </div>
             </div>

@@ -41,8 +41,7 @@ export function FindNearYouModal({ open, onClose }: FindNearYouModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ maxHeight: "calc(var(--shell-min-h, 100vh) * 0.9)" }}
-        className="relative w-full max-w-xl overflow-y-auto overscroll-contain rounded-xl bg-[#FAF5EC] border border-[#1E1B18]/15 p-6 sm:p-10 shadow-2xl"
+        className="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#FAF5EC] border border-[#1E1B18]/15 p-6 sm:p-10 shadow-2xl"
       >
         <button
           type="button"
@@ -74,8 +73,19 @@ export function FindNearYouModal({ open, onClose }: FindNearYouModalProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search city..."
-            className="w-full rounded-lg border border-[#1E1B18]/20 bg-[#F4ECE0] py-3 pl-11 pr-4 text-[0.92rem] text-[#1E1B18] placeholder:text-[#5A5147]/70 focus:border-[#6E1414] focus:outline-none"
+            aria-label="Search stockist city"
+            className="w-full rounded-lg border border-[#1E1B18]/20 bg-[#F4ECE0] py-3 pl-11 pr-10 text-[0.92rem] text-[#1E1B18] placeholder:text-[#5A5147]/70 focus:border-[#6E1414] focus:outline-none"
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-full text-[#5A5147] hover:bg-[#E9DEC9] hover:text-[#1E1B18] cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
 
         <div className="mt-6 divide-y divide-[#1E1B18]/10 border-t border-[#1E1B18]/10">

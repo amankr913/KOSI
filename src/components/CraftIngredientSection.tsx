@@ -13,6 +13,18 @@ const INGREDIENT_FACTS = [
 export function CraftIngredientSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [videoOpen, setVideoOpen] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+  const [videoKey, setVideoKey] = useState(0);
+
+  const openVideo = () => {
+    setVideoError(false);
+    setVideoOpen(true);
+  };
+
+  const closeVideo = () => {
+    setVideoError(false);
+    setVideoOpen(false);
+  };
 
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current) return;
@@ -40,7 +52,7 @@ export function CraftIngredientSection() {
   useEffect(() => {
     if (!videoOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setVideoOpen(false);
+      if (e.key === "Escape") closeVideo();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -79,7 +91,7 @@ export function CraftIngredientSection() {
             <div data-craft-reveal className="md:col-span-5 flex justify-center">
               <button
                 type="button"
-                onClick={() => setVideoOpen(true)}
+                onClick={openVideo}
                 aria-label="Watch makhana harvesting and making video with sound"
                 className="group relative w-full max-w-[270px] aspect-[9/16] overflow-hidden rounded-2xl border-2 border-[#D8B45A]/75 bg-[#1E1B18] shadow-[0_18px_36px_-16px_rgba(30,27,24,0.34)] text-left cursor-pointer touch-manipulation"
               >
@@ -196,30 +208,62 @@ export function CraftIngredientSection() {
           role="dialog"
           aria-modal="true"
           aria-label="Makhana Harvesting and Making"
-          onClick={() => setVideoOpen(false)}
+          onClick={closeVideo}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/80 backdrop-blur-xs p-4 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{ maxHeight: "calc(var(--shell-min-h, 100vh) * 0.9)" }}
-            className="relative flex flex-col overflow-hidden rounded-2xl border border-[#D8B45A]/50 bg-[#1E1B18] shadow-2xl"
+            className="relative flex flex-col max-h-[90dvh] overflow-hidden rounded-2xl border border-[#D8B45A]/50 bg-[#1E1B18] shadow-2xl"
           >
             <button
               type="button"
-              onClick={() => setVideoOpen(false)}
+              onClick={closeVideo}
               aria-label="Close video player"
               className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1E1B18]/75 border border-[#F4ECE0]/25 text-[#F4ECE0] hover:bg-[#6E1414] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
-            <video
-              src="/videos/videoplayback.mp4"
-              controls
-              autoPlay
-              playsInline
-              style={{ maxHeight: "calc(var(--shell-min-h, 100vh) * 0.78)" }}
-              className="w-auto max-w-[min(90vw,420px)] aspect-[9/16] object-contain bg-black"
-            />
+            {videoError ? (
+              <div
+                role="alert"
+                className="flex flex-col items-center justify-center gap-4 px-8 py-14 text-center text-[#F4ECE0] w-[min(90vw,380px)]"
+              >
+                <p className="font-serif text-lg font-bold">Video unavailable</p>
+                <p className="text-sm text-[#F4ECE0]/75">
+                  We could not load this video. Check your connection and try again.
+                </p>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVideoError(false);
+                      setVideoKey((k) => k + 1);
+                    }}
+                    className="rounded-full bg-[#F4ECE0] px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6E1414] hover:bg-[#D8B45A] cursor-pointer"
+                  >
+                    Retry
+                  </button>
+                  <button
+                    type="button"
+                    onClick={closeVideo}
+                    className="rounded-full border border-[#F4ECE0]/35 px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#F4ECE0] hover:bg-[#F4ECE0]/15 cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <video
+                key={videoKey}
+                src="/videos/videoplayback.mp4"
+                poster="/images/NEW22.jpg"
+                controls
+                autoPlay
+                playsInline
+                onError={() => setVideoError(true)}
+                className="w-auto max-w-[min(90vw,420px)] max-h-[78dvh] aspect-[9/16] object-contain bg-black"
+              />
+            )}
             <div className="px-5 py-3 bg-[#1E1B18] text-[#F4ECE0] border-t border-[#F4ECE0]/10">
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#D8B45A]">
                 Harvest &amp; Making

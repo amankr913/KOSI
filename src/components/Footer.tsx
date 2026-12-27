@@ -39,8 +39,6 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
                 <li key={product.id}>
                   <Link
                     to="/flavours"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="hover:text-[#F4ECE0] transition-colors"
                   >
                     {product.shortName}
@@ -59,8 +57,6 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
               <li>
                 <Link
                   to="/"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="hover:text-[#F4ECE0] transition-colors"
                 >
                   Home
@@ -69,8 +65,6 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
               <li>
                 <Link
                   to="/our-story"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="hover:text-[#F4ECE0] transition-colors"
                 >
                   Our Story
@@ -79,8 +73,6 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
               <li>
                 <Link
                   to="/process"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="hover:text-[#F4ECE0] transition-colors"
                 >
                   From Farm to Pack
@@ -89,8 +81,6 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
               <li>
                 <Link
                   to="/blog"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="hover:text-[#F4ECE0] transition-colors"
                 >
                   Blog
@@ -99,8 +89,6 @@ export function Footer({ onOpenFindNearYou }: FooterProps) {
               <li>
                 <Link
                   to="/contact"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="hover:text-[#F4ECE0] transition-colors"
                 >
                   Contact

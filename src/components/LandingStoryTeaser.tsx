@@ -97,8 +97,6 @@ export function LandingStoryTeaser() {
             <div className="mt-8 flex flex-wrap items-center gap-5 sm:gap-6">
               <Link
                 to="/our-story"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 rounded-full bg-[#6E1414] px-7 py-3 text-[0.9rem] font-semibold text-[#F4ECE0] transition-colors hover:bg-[#831A1A]"
               >
                 <span>Read Our Story</span>
@@ -109,8 +107,6 @@ export function LandingStoryTeaser() {
               </Link>
               <Link
                 to="/process"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="text-[0.9rem] font-semibold text-[#6E1414] underline underline-offset-4 decoration-[#D8B45A] decoration-2 hover:text-[#831A1A]"
               >
                 From Farm to Pack →

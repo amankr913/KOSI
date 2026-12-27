@@ -383,9 +383,9 @@ export function getFlavoursSeo(): PageSeoMeta {
       "Explore all four POKHAR roasted makhana variants: Classic Salted (145 g), Peri Peri (145 g), Tangy Cheese (145 g), and Unflavoured Plain Makhana (200 g) with full nutrition and ingredients.",
     path: "/flavours",
     markdownPath: getMarkdownPath("/flavours"),
-    image: "/images/pokhar-salted.webp",
-    imageWidth: 640,
-    imageHeight: 1009,
+    image: "/images/new4.webp",
+    imageWidth: 1664,
+    imageHeight: 2496,
     imageAlt: "POKHAR Roasted Makhana jars — Classic Salted, Peri Peri, Tangy Cheese, and Plain Makhana",
     type: "website",
     keywords: [

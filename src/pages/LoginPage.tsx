@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { analytics, auth, googleProvider } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
+import { BackButton } from "@/components/BackButton";
 import { useSeo } from "@/lib/seo";
 import { getLoginSeo } from "@/lib/seoData";
 import { MithilaDivider } from "@/components/MithilaDivider";
@@ -48,7 +49,16 @@ function getAuthErrorMessage(err: unknown): string {
     case "auth/too-many-requests":
       return "Too many attempts. Please wait a moment and try again.";
     case "auth/popup-closed-by-user":
+    case "auth/cancelled-popup-request":
       return "Google sign-in was cancelled.";
+    case "auth/popup-blocked":
+      return "Sign-in popup was blocked by your browser. Allow popups and try again.";
+    case "auth/network-request-failed":
+      return "Network error. Please check your internet connection and try again.";
+    case "auth/account-exists-with-different-credential":
+      return "An account already exists with this email using a different sign-in method.";
+    case "auth/unauthorized-domain":
+      return "This domain is not yet authorized in Firebase Authentication settings.";
     case "auth/operation-not-allowed":
       return "This sign-in method is not enabled in Firebase Console yet.";
     default:
@@ -57,11 +67,15 @@ function getAuthErrorMessage(err: unknown): string {
 }
 
 export function LoginPage() {
-  const { user, loading: authLoading, signOut } = useAuth();
+  const { user, loading: authLoading, error: authContextError, clearError, signOut } = useAuth();
   useSeo(getLoginSeo());
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = (location.state as { from?: string } | null)?.from || "/";
+  const rawFrom = (location.state as { from?: string } | null)?.from;
+  const redirectTo =
+    typeof rawFrom === "string" && rawFrom.startsWith("/") && !rawFrom.startsWith("//")
+      ? rawFrom
+      : "/";
 
   const [mode, setMode] = useState<AuthMode>("signin");
   const [name, setName] = useState("");
@@ -142,19 +156,44 @@ export function LoginPage() {
   };
 
   const handleSignOut = async () => {
+    if (submitting) return;
     setSubmitting(true);
+    setError(null);
     try {
       await signOut();
+    } catch (err) {
+      setError(getAuthErrorMessage(err));
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="pt-[96px] sm:pt-[104px] md:pt-[72px] flex-1 flex flex-col justify-between">
+    <div className="pt-[64px] lg:pt-[72px] flex-1 flex flex-col justify-between">
       <section className="paper-grain py-12 sm:py-16 flex-1 flex items-center">
         <div className="mx-auto w-full max-w-[520px] px-4 sm:px-8">
+          <div className="mb-5">
+            <BackButton fallbackTo="/" label="Back to Home" />
+          </div>
           <div className="rounded-2xl border border-[#6E1414]/15 bg-[#FAF5EC] p-6 sm:p-10 shadow-[0_14px_34px_-18px_rgba(30,27,24,0.16)]">
+            {authContextError && !error && (
+              <div
+                role="alert"
+                className="mb-5 flex items-start justify-between gap-2.5 rounded-lg border border-[#6E1414]/30 bg-[#6E1414]/8 px-4 py-3 text-sm text-[#6E1414]"
+              >
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                  <p>{authContextError}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={clearError}
+                  className="text-xs font-semibold underline shrink-0 cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+            )}
             {authLoading ? (
               <div className="py-14 flex flex-col items-center justify-center gap-3 text-[#5A5147]">
                 <Loader2 className="w-6 h-6 animate-spin text-[#6E1414]" />
@@ -177,10 +216,10 @@ export function LoginPage() {
                   )}
                 </div>
 
-                <div className="pt-2 flex flex-row items-center justify-center gap-3">
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <Link
                     to="/flavours"
-                    className="inline-flex w-auto items-center justify-center rounded-full bg-[#6E1414] px-6 py-2.5 text-sm font-semibold text-[#F4ECE0] hover:bg-[#831A1A] transition-colors"
+                    className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[#6E1414] px-6 py-2.5 text-sm font-semibold text-[#F4ECE0] hover:bg-[#831A1A] transition-colors"
                   >
                     Explore Flavours
                   </Link>
@@ -188,7 +227,7 @@ export function LoginPage() {
                     type="button"
                     onClick={handleSignOut}
                     disabled={submitting}
-                    className="inline-flex w-auto items-center justify-center gap-2 rounded-full border border-[#6E1414]/30 px-6 py-2.5 text-sm font-semibold text-[#6E1414] hover:bg-[#E9DEC9]/70 disabled:opacity-60 transition-colors cursor-pointer"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#6E1414]/30 px-6 py-2.5 text-sm font-semibold text-[#6E1414] hover:bg-[#E9DEC9]/70 disabled:opacity-60 transition-colors cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Sign Out</span>
@@ -203,7 +242,7 @@ export function LoginPage() {
                     <span>POKHAR Account</span>
                     <span className="h-px w-6 bg-[#6E1414]/45" />
                   </div>
-                  <h1 className="font-serif text-[2.35rem] font-bold tracking-[-0.02em] leading-[1.1] text-[#6E1414]">
+                  <h1 className="font-serif text-[1.95rem] sm:text-[2.35rem] font-bold tracking-[-0.02em] leading-[1.1] text-[#6E1414]">
                     {mode === "signin" ? "Welcome Back" : "Create Account"}
                   </h1>
                   <p className="mt-2 text-sm text-[#5A5147]">
@@ -327,14 +366,20 @@ export function LoginPage() {
                   </div>
 
                   {error && (
-                    <div className="flex items-start gap-2.5 rounded-lg border border-[#6E1414]/30 bg-[#6E1414]/8 px-4 py-3 text-sm text-[#6E1414]">
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-lg border border-[#6E1414]/30 bg-[#6E1414]/8 px-4 py-3 text-sm text-[#6E1414]"
+                    >
                       <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                       <p>{error}</p>
                     </div>
                   )}
 
                   {notice && (
-                    <div className="flex items-start gap-2.5 rounded-lg border border-[#3D5236]/30 bg-[#3D5236]/10 px-4 py-3 text-sm text-[#3D5236]">
+                    <div
+                      role="status"
+                      className="flex items-start gap-2.5 rounded-lg border border-[#3D5236]/30 bg-[#3D5236]/10 px-4 py-3 text-sm text-[#3D5236]"
+                    >
                       <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
                       <p>{notice}</p>
                     </div>
