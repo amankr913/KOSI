@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useEffect, useState } from "react";
-import { MapPin, Search, X } from "lucide-react";
+import { ExternalLink, MapPin, Search, X } from "lucide-react";
 
 interface FindNearYouModalProps {
   open: boolean;
@@ -9,10 +7,10 @@ interface FindNearYouModalProps {
 }
 
 const CITIES = [
-  { city: "Patna & Darbhanga", areas: "Boring Road, Fraser Road, Mithila Haat" },
-  { city: "Mumbai", areas: "Bandra West, Lower Parel, Kemps Corner, Powai" },
-  { city: "Delhi NCR", areas: "Khan Market, Defence Colony, Gurugram Galleria, Noida" },
-  { city: "Bengaluru", areas: "Indiranagar, Koramangala, Sadashivanagar, Jayanagar" },
+  { city: "Ranchi", lat: 23.3441, lng: 85.3096 },
+  { city: "Dhanbad", lat: 23.7957, lng: 86.4304 },
+  { city: "Jamshedpur", lat: 22.8046, lng: 86.2029 },
+  { city: "Hazaribagh", lat: 23.9925, lng: 85.3637 },
 ];
 
 export function FindNearYouModal({ open, onClose }: FindNearYouModalProps) {
@@ -29,10 +27,8 @@ export function FindNearYouModal({ open, onClose }: FindNearYouModalProps) {
 
   if (!open) return null;
 
-  const filtered = CITIES.filter(
-    (item) =>
-      item.city.toLowerCase().includes(query.toLowerCase()) ||
-      item.areas.toLowerCase().includes(query.toLowerCase())
+  const filtered = CITIES.filter((item) =>
+    item.city.toLowerCase().includes(query.toLowerCase())
   );
 
   return (
@@ -45,7 +41,8 @@ export function FindNearYouModal({ open, onClose }: FindNearYouModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl rounded-xl bg-[#FAF5EC] border border-[#1E1B18]/15 p-7 sm:p-10 shadow-2xl"
+        style={{ maxHeight: "calc(var(--shell-min-h, 100vh) * 0.9)" }}
+        className="relative w-full max-w-xl overflow-y-auto overscroll-contain rounded-xl bg-[#FAF5EC] border border-[#1E1B18]/15 p-6 sm:p-10 shadow-2xl"
       >
         <button
           type="button"
@@ -66,8 +63,8 @@ export function FindNearYouModal({ open, onClose }: FindNearYouModalProps) {
           Find POKHAR Near You
         </h2>
         <p className="mt-2 text-[0.94rem] leading-[1.6] text-[#5A5147]">
-          Available across select gourmet grocers and modern retail shelves. Search by city or
-          neighbourhood.
+          Available across select gourmet grocers and modern retail shelves in Jharkhand. Search by
+          city.
         </p>
 
         <div className="mt-6 relative">
@@ -76,7 +73,7 @@ export function FindNearYouModal({ open, onClose }: FindNearYouModalProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search city or neighbourhood..."
+            placeholder="Search city..."
             className="w-full rounded-lg border border-[#1E1B18]/20 bg-[#F4ECE0] py-3 pl-11 pr-4 text-[0.92rem] text-[#1E1B18] placeholder:text-[#5A5147]/70 focus:border-[#6E1414] focus:outline-none"
           />
         </div>
@@ -84,13 +81,29 @@ export function FindNearYouModal({ open, onClose }: FindNearYouModalProps) {
         <div className="mt-6 divide-y divide-[#1E1B18]/10 border-t border-[#1E1B18]/10">
           {filtered.length > 0 ? (
             filtered.map((item) => (
-              <div key={item.city} className="py-4 flex items-start gap-3.5">
-                <MapPin className="w-4 h-4 text-[#6E1414] mt-1 shrink-0" />
-                <div>
-                  <h3 className="text-[0.96rem] font-semibold text-[#1E1B18]">{item.city}</h3>
-                  <p className="mt-0.5 text-[0.86rem] text-[#5A5147]">{item.areas}</p>
+              <a
+                key={item.city}
+                href={`https://www.google.com/maps?q=${item.lat},${item.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group py-4 px-2 -mx-2 rounded-lg flex items-center justify-between gap-3.5 hover:bg-[#E9DEC9]/65 transition-colors"
+              >
+                <div className="flex items-center gap-3.5">
+                  <MapPin className="w-4 h-4 text-[#6E1414] shrink-0" />
+                  <div>
+                    <h3 className="text-[0.96rem] font-semibold text-[#1E1B18] group-hover:text-[#6E1414] transition-colors">
+                      {item.city}
+                    </h3>
+                    <p className="text-xs text-[#5A5147]">
+                      {item.lat.toFixed(4)}° N, {item.lng.toFixed(4)}° E
+                    </p>
+                  </div>
                 </div>
-              </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#6E1414] opacity-80 group-hover:opacity-100">
+                  <span>Open Map</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </a>
             ))
           ) : (
             <p className="py-6 text-[0.9rem] text-[#5A5147]">

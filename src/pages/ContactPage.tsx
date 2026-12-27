@@ -1,33 +1,91 @@
 import React, { useState } from "react";
-import { CheckCircle2, Mail, MapPin, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Mail, MapPin, Send } from "lucide-react";
+import { logEvent } from "firebase/analytics";
+import { analytics } from "@/lib/firebase";
 import { useSiteShell } from "@/components/SiteShell";
+import { useSeo } from "@/lib/seo";
+import { getContactSeo } from "@/lib/seoData";
 import { MithilaDivider } from "@/components/MithilaDivider";
+import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
+
+const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || "amankumar04015@gmail.com";
 
 export function ContactPage() {
   const { openFindNearYou } = useSiteShell();
+  useSeo(getContactSeo());
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("Retail & Stockist Inquiry");
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || !email.trim() || !message.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          topic,
+          message: message.trim(),
+          _subject: `[POKHAR Contact] ${topic} — ${name.trim()}`,
+          _replyto: email.trim(),
+          _template: "table",
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+      const isSuccess =
+        response.ok && (data?.success === true || data?.success === "true");
+
+      if (!isSuccess) {
+        throw new Error(data?.message || "Failed to send message.");
+      }
+
+      if (analytics) {
+        logEvent(analytics, "contact_form_submit", { topic });
+      }
+      setSubmitted(true);
+    } catch (err) {
+      const errorMessage =
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not send your message right now. Please try again or email us directly.";
+      setError(errorMessage);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
+  const mailtoFallbackHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    `[POKHAR Contact] ${topic}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`
+  )}`;
+
   return (
-    <div className="pt-[68px] sm:pt-[72px]">
-      <section className="paper-grain py-14 sm:py-20">
-        <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
+    <div className="pt-[96px] sm:pt-[104px] md:pt-[72px] flex-1 flex flex-col justify-between">
+      <section className="paper-grain py-12 sm:py-16 flex-1 flex items-center">
+        <div className="mx-auto w-full max-w-[1160px] px-4 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3 text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#6E1414] mb-3">
                 <span className="h-px w-8 bg-[#6E1414]/45" />
                 <span>Contact POKHAR</span>
               </div>
-              <h1 className="font-serif text-[2.3rem] sm:text-[3rem] font-bold tracking-[-0.02em] leading-[1.08] text-[#6E1414]">
+              <h1 className="font-serif text-[3rem] font-bold tracking-[-0.02em] leading-[1.08] text-[#6E1414]">
                 Get in Touch
               </h1>
               <p className="mt-4 text-[0.98rem] leading-[1.7] text-[#1E1B18]/80">
@@ -57,7 +115,7 @@ export function ContactPage() {
                     <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#5A5147]">
                       Origin & Retail
                     </p>
-                    <p className="text-[#1E1B18]">Bihar, India</p>
+                    <p className="text-[#1E1B18]">Mithila & Jharkhand, India</p>
                     <button
                       type="button"
                       onClick={openFindNearYou}
@@ -66,6 +124,30 @@ export function ContactPage() {
                       View Stockist Cities →
                     </button>
                   </div>
+                </div>
+              </div>
+
+              <div className="mt-8 hidden lg:flex items-center gap-4 rounded-xl border border-[#6E1414]/15 bg-[#FAF5EC] p-4">
+                <img
+                  src={getWebpSrc("/images/mithila2/woman-pot.webp")}
+                  srcSet={getWebpSrcSet("/images/mithila2/woman-pot.webp")}
+                  sizes="72px"
+                  width={900}
+                  height={1200}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-16 h-20 object-contain shrink-0"
+                />
+                <div>
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#6E1414]">
+                    Wholesale & Gifting
+                  </p>
+                  <p className="mt-1 text-xs leading-[1.55] text-[#5A5147]">
+                    Stocking gourmet shelves or planning festive hampers? We ship 145 g jars across
+                    India.
+                  </p>
                 </div>
               </div>
             </div>
@@ -95,7 +177,7 @@ export function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-2 gap-5">
                     <div>
                       <label
                         htmlFor="contact-name"
@@ -170,12 +252,37 @@ export function ContactPage() {
                     />
                   </div>
 
+                  {error && (
+                    <div className="flex items-start gap-2.5 rounded-lg border border-[#6E1414]/30 bg-[#6E1414]/8 px-4 py-3 text-sm text-[#6E1414]">
+                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <div>
+                        <p>{error}</p>
+                        <a
+                          href={mailtoFallbackHref}
+                          className="mt-1 inline-block font-semibold underline underline-offset-4"
+                        >
+                          Open in your email app ({CONTACT_EMAIL}) →
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#6E1414] px-7 py-3.5 text-sm font-semibold text-[#F4ECE0] hover:bg-[#831A1A] transition-colors cursor-pointer"
+                    disabled={isSubmitting}
+                    className="inline-flex w-auto items-center justify-center gap-2.5 rounded-full bg-[#6E1414] px-7 py-3.5 text-sm font-semibold text-[#F4ECE0] hover:bg-[#831A1A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Send Message</span>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>Send Message</span>
+                      </>
+                    )}
                   </button>
                 </form>
               )}
