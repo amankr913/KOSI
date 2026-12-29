@@ -149,7 +149,7 @@ export function ContactPage() {
                     <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#5A5147]">
                       Origin & Retail
                     </p>
-                    <p className="text-[#1E1B18]">Mithila & Jharkhand, India</p>
+                    <p className="text-[#1E1B18]">Mithila Bihar & Jharkhand, India</p>
                     <button
                       type="button"
                       onClick={openFindNearYou}
