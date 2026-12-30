@@ -65,7 +65,7 @@ export function HeroSection({ onSelectProduct: _onSelectProduct }: HeroSectionPr
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden paper-grain pt-20 sm:pt-24 lg:pt-24 min-h-[100svh] flex flex-col justify-between"
+      className="relative overflow-hidden paper-grain pt-20 sm:pt-24 lg:pt-24 min-h-[calc(100svh-2rem)] flex flex-col justify-between"
     >
       {/* Decorative Botanical Branch (Bottom-Left) */}
       <div
