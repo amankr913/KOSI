@@ -110,10 +110,10 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
 
             <div data-origin-text className="mt-8">
               <Link
-                to="/our-story"
+                to={headingLevel === "h1" ? "/flavours" : "/our-story"}
                 className="group inline-flex items-center gap-2.5 rounded-full border border-[#F4ECE0]/55 px-6 py-2.5 text-[0.88rem] font-medium text-[#F4ECE0] transition-colors hover:bg-[#F4ECE0] hover:text-[#6E1414]"
               >
-                <span>Our Story</span>
+                <span>{headingLevel === "h1" ? "Explore Range" : "Our Story"}</span>
                 <ArrowRight
                   className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                   strokeWidth={2}
@@ -193,7 +193,7 @@ export function OurOriginSection({ headingLevel = "h2" }: OurOriginSectionProps 
                   alt="Mithila woman carrying earthen pot and lotus"
                   loading="lazy"
                   decoding="async"
-                  className="pointer-events-none absolute bottom-1 left-2 sm:left-5 lg:left-6 w-14 sm:w-20 lg:w-26 h-auto object-contain drop-shadow-[0_6px_10px_rgba(30,27,24,0.18)]"
+                  className="pointer-events-none absolute bottom-[22%] left-2 sm:left-5 lg:left-6 w-14 sm:w-20 lg:w-24 h-auto object-contain drop-shadow-[0_6px_10px_rgba(30,27,24,0.18)]"
                 />
               </div>
             </div>

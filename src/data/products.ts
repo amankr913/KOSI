@@ -22,6 +22,11 @@ export interface FlavourProduct {
   image: string;
   imageWidth: number;
   imageHeight: number;
+  opticalCrop?: {
+    aspectRatio: string;
+    widthPct: number;
+    leftPct: number;
+  };
   labelImage?: string;
   ingredients?: string;
   allergenAdvice?: string;
@@ -48,6 +53,11 @@ export const KOSHI_PRODUCTS: FlavourProduct[] = [
     image: "/images/new4.webp",
     imageWidth: 1664,
     imageHeight: 2496,
+    opticalCrop: {
+      aspectRatio: "947 / 2496",
+      widthPct: 175.7,
+      leftPct: -37.95,
+    },
     labelImage: "/images/label-salted.png",
     ingredients:
       "Makhana, olive oil, edible oil, Black pepper, Pink Salt, Milk solid, Maltodextrin, Hydrolysed vegetable protein (Peanuts), Flavour Enhancer (INS 635).",
@@ -118,6 +128,11 @@ export const KOSHI_PRODUCTS: FlavourProduct[] = [
     image: "/images/pokhar-cheese.png",
     imageWidth: 929,
     imageHeight: 1885,
+    opticalCrop: {
+      aspectRatio: "625 / 1885",
+      widthPct: 148.6,
+      leftPct: -0.15,
+    },
     labelImage: "/images/label-cheese.png",
     ingredients:
       "Makhana, olive oil, edible oil, Sugar, Salt, Maltodextrin, Hydrolysed Peanut Protein, Dehydrated Blend of Whey (From Milk), Stabilizer Emulsifier (INS 339), Acidity Regulator (INS 330), Cheese Concentrate, Colour (INS 160c).",
