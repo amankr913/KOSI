@@ -65,7 +65,7 @@ export function BlogPage() {
             ))}
           </div>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredPosts.map((post) => (
               <article
                 key={post.slug}

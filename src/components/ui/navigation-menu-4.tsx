@@ -74,7 +74,7 @@ export default function NavigationMenu4({
       className={cn(
         "sticky top-0 -mb-[64px] lg:-mb-[72px] inset-x-0 z-40 transition-all duration-300 px-4 sm:px-6 lg:px-8",
         scrolled || mobileMenuOpen
-          ? "bg-[#F4ECE0]/92 backdrop-blur-md border-b border-[#6E1414]/12 lg:bg-transparent lg:backdrop-blur-none lg:border-b-0"
+          ? "bg-[#F4ECE0]/92 backdrop-blur-md border-b border-[#6E1414]/12 shadow-[0_6px_22px_-16px_rgba(30,27,24,0.28)]"
           : "bg-transparent"
       )}
     >
@@ -264,7 +264,7 @@ export default function NavigationMenu4({
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden absolute inset-x-0 top-full border-b border-[#6E1414]/20 bg-[#FAF5EC] shadow-[0_18px_36px_-18px_rgba(30,27,24,0.3)] px-4 sm:px-6 py-5"
+          className="lg:hidden absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-b border-[#6E1414]/20 bg-[#FAF5EC] shadow-[0_18px_36px_-18px_rgba(30,27,24,0.3)] px-4 sm:px-6 py-5"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {MOBILE_NAV_LINKS.map((item) => {

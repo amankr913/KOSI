@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { MapPin, X } from "lucide-react";
 import { FlavourProduct } from "@/data/products";
-import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
+import { ProductImage } from "./ProductImage";
 
 interface ProductModalProps {
   product: FlavourProduct | null;
@@ -71,16 +71,14 @@ export function ProductModal({ product, onClose, onFindNearYou }: ProductModalPr
                 Product photo unavailable
               </div>
             ) : (
-              <img
-                src={getWebpSrc(product.image)}
-                srcSet={getWebpSrcSet(product.image)}
-                sizes="(max-width: 767px) 150px, 192px"
-                width={product.imageWidth}
-                height={product.imageHeight}
-                alt={`POKHAR Roasted Makhana — ${product.name}`}
-                onError={() => setImgFailed(true)}
-                className="w-auto max-w-[150px] sm:max-w-[192px] max-h-[210px] sm:max-h-[270px] object-contain drop-shadow-[0_18px_22px_rgba(30,27,24,0.18)]"
-              />
+              <div className="h-[210px] sm:h-[270px] flex items-center justify-center drop-shadow-[0_18px_22px_rgba(30,27,24,0.18)]">
+                <ProductImage
+                  product={product}
+                  sizes="(max-width: 767px) 180px, 240px"
+                  loading="eager"
+                  onError={() => setImgFailed(true)}
+                />
+              </div>
             )}
             <p className="mt-3 sm:mt-4 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-[#1E1B18]/65">
               Net Wt. {product.netWeight}

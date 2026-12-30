@@ -31,7 +31,7 @@ export function LandingStoryTeaser() {
           {/* Double-Border Print-Framed Photograph + Secondary Inset */}
           <div className="lg:col-span-5 relative pb-4 sm:pb-6">
             <div className="relative border border-[#1E1B18]/22 bg-[#FAF5EC] p-2.5 shadow-[0_18px_38px_-22px_rgba(30,27,24,0.3)]">
-              <div className="aspect-[4/3] w-full overflow-hidden">
+              <div className="aspect-square w-full overflow-hidden">
                 <img
                   src="/images/NEW22.jpg"
                   alt="Bihar farmers harvesting lotus seeds in Mithila ponds — Before it's premium, it's personal"
