@@ -5,7 +5,6 @@ import { FlavourProduct } from "@/data/products";
 import { MithilaDivider } from "./MithilaDivider";
 import { SmartVideo } from "./SmartVideo";
 import { ensureGsap, prefersReducedMotion } from "@/lib/gsap";
-import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
 
 interface HeroSectionProps {
   onSelectProduct?: (product: FlavourProduct) => void;
@@ -13,7 +12,6 @@ interface HeroSectionProps {
 
 export function HeroSection({ onSelectProduct: _onSelectProduct }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current || window.innerWidth < 1024) {
@@ -64,52 +62,17 @@ export function HeroSection({ onSelectProduct: _onSelectProduct }: HeroSectionPr
     return () => ctx.revert();
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReducedMotion() || !stageRef.current || window.innerWidth < 1024)
-      return;
-    const { gsap } = ensureGsap();
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-    gsap.to(stageRef.current, {
-      x: x * 10,
-      y: y * 5,
-      duration: 0.6,
-      ease: "power2.out",
-    });
-  };
-
-  const handleMouseLeave = () => {
-    if (prefersReducedMotion() || !stageRef.current) return;
-    const { gsap } = ensureGsap();
-    gsap.to(stageRef.current, {
-      x: 0,
-      y: 0,
-      duration: 0.7,
-      ease: "power2.out",
-    });
-  };
-
   return (
     <section
       id="home"
       ref={sectionRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden paper-grain pt-20 sm:pt-24 lg:pt-24"
+      className="relative overflow-hidden paper-grain pt-20 sm:pt-24 lg:pt-24 md:h-screen"
     >
       {/* Atmospheric Harvest & Making Background Video */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        <SmartVideo
-          src="/videos/videoplayback.mp4"
-          poster="/images/NEW22.jpg"
-          priority="hero"
-          className="h-full w-full object-cover object-center opacity-85"
-        />
         <div
           style={{
             background:
@@ -130,22 +93,20 @@ export function HeroSection({ onSelectProduct: _onSelectProduct }: HeroSectionPr
       <div
         data-hero-branch
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute bottom-8 -left-2 w-24 opacity-90 z-10"
+        className="pointer-events-none hidden lg:block absolute bottom-8 -left-2 w-69 opacity-90 z-10"
       >
         <img
-          src={getWebpSrc("/images/mithila2/branch.png")}
-          srcSet={getWebpSrcSet("/images/mithila2/branch.png")}
-          sizes="96px"
-          width={900}
-          height={1200}
+          src="/images/1.svg"
+          width={1366}
+          height={768}
           alt=""
-          loading="lazy"
+          loading="eager"
           decoding="async"
           className="w-full h-auto object-contain"
         />
       </div>
 
-      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pb-6 sm:pb-8 lg:pb-8">
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pb-6 sm:pb-8 lg:pb-8 pt-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 lg:gap-4">
           {/* Left Heritage Typography */}
           <div className="lg:col-span-5 relative z-10 text-center lg:text-left pt-4 lg:pt-0 lg:pr-4">
@@ -186,7 +147,6 @@ export function HeroSection({ onSelectProduct: _onSelectProduct }: HeroSectionPr
 
           {/* Right: Complete 4-Product Hero Showcase (hero.png / optimized hero.webp) */}
           <div
-            ref={stageRef}
             data-hero-stage
             className="lg:col-span-7 relative z-10 w-full flex items-center justify-center lg:justify-end"
           >
@@ -218,8 +178,25 @@ export function HeroSection({ onSelectProduct: _onSelectProduct }: HeroSectionPr
         </div>
       </div>
 
+      <div
+        className="pointer-events-none hidden lg:block absolute bottom-9 -right-2 w-160 opacity-90 z-10"
+      >
+        <img
+          src="/images/hero2.svg"
+          width={1366}
+          height={768}
+          alt=""
+          loading="eager"
+          decoding="async"
+          className="w-full h-auto object-contain"
+        />
+      </div>
+
       {/* Repeating Mithila Border Strip */}
-      <MithilaDivider variant="triangle" />
+      <MithilaDivider
+        variant="triangle"
+        className="absolute inset-x-0 bottom-0 z-20"
+      />
     </section>
   );
 }
