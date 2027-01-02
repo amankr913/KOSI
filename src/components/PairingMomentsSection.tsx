@@ -1,6 +1,7 @@
 import { ArrowRight, Coffee, Film, Laptop } from "lucide-react";
 import { FlavourProduct, KOSHI_PRODUCTS } from "@/data/products";
 import { getWebpSrc, getWebpSrcSet } from "@/lib/utils";
+import { ProductImage } from "./ProductImage";
 
 interface PairingMomentsSectionProps {
   onSelectProduct: (product: FlavourProduct) => void;
@@ -26,9 +27,9 @@ const MOMENTS = [
     time: "Workday Snack",
     title: "At Your Desk",
     description:
-      "Over 8g protein per 100g and zero trans fat. Light enough to keep snacking without feeling heavy.",
+      "Pure whole roasted makhana with nothing added — crisp, light, and easy to season your way.",
     pairingLabel: "Plain Makhana",
-    highlight: "8.8g Protein · Zero Trans Fat",
+    highlight: "Whole Seeds · 200 g",
     icon: Laptop,
   },
   {
@@ -112,7 +113,10 @@ export function PairingMomentsSection({ onSelectProduct }: PairingMomentsSection
                         <Icon className="w-3.5 h-3.5" strokeWidth={2} />
                         <span>{moment.time}</span>
                       </span>
-                      <p className="font-serif text-[1.4rem] font-bold text-[#6E1414]/35 leading-none tabular-nums">
+                      <p
+                        aria-hidden="true"
+                        className="font-serif text-[1.4rem] font-bold text-[#6E1414]/35 leading-none tabular-nums"
+                      >
                         {moment.number}
                       </p>
                     </div>
@@ -121,18 +125,14 @@ export function PairingMomentsSection({ onSelectProduct }: PairingMomentsSection
                       style={{ backgroundColor: product.accentBg }}
                       className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-[#D8B45A]/55 p-2 transition-transform duration-300 group-hover:scale-105"
                     >
-                      <img
-                        src={getWebpSrc(product.image)}
-                        srcSet={getWebpSrcSet(product.image)}
-                        sizes="80px"
-                        width={product.imageWidth}
-                        height={product.imageHeight}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-20 w-auto object-contain drop-shadow-[0_6px_8px_rgba(30,27,24,0.2)]"
-                      />
+                      <div className="h-20 flex items-center justify-center drop-shadow-[0_6px_8px_rgba(30,27,24,0.2)]">
+                        <ProductImage
+                          product={product}
+                          sizes="96px"
+                          ariaHidden
+                          loading="lazy"
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -144,19 +144,21 @@ export function PairingMomentsSection({ onSelectProduct }: PairingMomentsSection
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#1E1B18]/10 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#5A5147]">
-                    {moment.highlight}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[0.84rem] font-semibold text-[#6E1414] shrink-0">
-                    <span className="underline underline-offset-4 decoration-[#D8B45A] decoration-2">
-                      {moment.pairingLabel}
+                <div className="mt-auto pt-6">
+                  <div className="pt-4 border-t border-[#1E1B18]/10 flex items-center justify-between gap-2 sm:gap-3">
+                    <span className="text-[0.72rem] font-semibold uppercase tracking-[0.11em] text-[#5A5147] truncate">
+                      {moment.highlight}
                     </span>
-                    <ArrowRight
-                      className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                      strokeWidth={2}
-                    />
-                  </span>
+                    <span className="inline-flex items-center gap-1.5 text-[0.84rem] font-semibold text-[#6E1414] shrink-0 whitespace-nowrap">
+                      <span className="underline underline-offset-4 decoration-[#D8B45A] decoration-2">
+                        {moment.pairingLabel}
+                      </span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                        strokeWidth={2}
+                      />
+                    </span>
+                  </div>
                 </div>
               </button>
             );
